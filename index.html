@@ -1,0 +1,1738 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315c3f">
+  <link rel="icon" href="data:,">
+  <title>บ้านสวนพอเพียง — เกมฟาร์มเรียนรู้</title>
+  <style>
+:root {
+  color-scheme: light;
+  --green-900: #234532;
+  --green-800: #315c3f;
+  --green-700: #3d7650;
+  --green-600: #548b5d;
+  --green-100: #e7f2e3;
+  --green-50: #f3f8ef;
+  --cream: #fffaf0;
+  --yellow: #f3c762;
+  --orange: #e98645;
+  --brown: #73543a;
+  --ink: #263d2c;
+  --muted: #788477;
+  --line: #e9e9dc;
+  --shadow: 0 12px 32px rgb(53 81 53 / 9%);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f7f8f1;
+  color: var(--ink);
+  font-family: "Tahoma", "Leelawadee UI", sans-serif;
+  font-size: 15px;
+}
+button { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #e6a544;
+  outline-offset: 3px;
+}
+.app-shell { max-width: 1360px; margin: 0 auto; padding: 0 28px 30px; }
+.topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 11px; color: var(--green-900); text-decoration: none; }
+.brand-mark { width: 46px; height: 46px; display: grid; place-items: center; font-size: 26px; background: var(--green-100); border-radius: 15px; }
+.brand strong, .brand small { display: block; }
+.brand strong { font-family: "Mali", sans-serif; font-size: 18px; font-weight: 700; }
+.brand small { color: var(--muted); font-size: 11px; }
+.top-stats { display: flex; align-items: center; gap: 10px; }
+.stat { min-height: 38px; display: flex; align-items: center; gap: 6px; padding: 0 13px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 13px; }
+.stat strong { color: var(--green-800); }
+.coin-stat strong { color: #b57b1f; }
+.icon-button { border: 0; border-radius: 50%; width: 40px; height: 40px; background: #fff; box-shadow: 0 2px 8px #0000000e; cursor: pointer; }
+.welcome-banner { min-height: 194px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 24px 42px; border-radius: 22px; background: linear-gradient(110deg, #dff0d7 0%, #eaf5dd 53%, #cde7cc 100%); box-shadow: var(--shadow); }
+.welcome-banner::before, .welcome-banner::after { content: ""; position: absolute; border-radius: 50%; background: #ffffff33; }
+.welcome-banner::before { width: 260px; height: 260px; top: -150px; right: 200px; }
+.welcome-banner::after { width: 170px; height: 170px; bottom: -130px; right: 60px; }
+.welcome-banner > div:first-child { position: relative; z-index: 1; }
+.eyebrow { margin: 0 0 5px; color: var(--green-700); font-size: 11px; font-weight: 600; letter-spacing: .05em; }
+h1, h2, h3, p { margin-top: 0; }
+.welcome-banner h1 { margin: 0; color: var(--green-900); font-family: "Mali", sans-serif; font-size: clamp(24px, 3vw, 34px); line-height: 1.28; }
+.welcome-banner h1 span { color: #ba703c; }
+.welcome-copy { max-width: 460px; margin: 8px 0 0; color: #617563; font-size: 13px; }
+.banner-art { position: absolute; right: 160px; bottom: 11px; display: flex; align-items: end; gap: 4px; font-size: 43px; filter: drop-shadow(0 5px 3px #4e744022); }
+.banner-art span:first-child { align-self: flex-start; margin-right: 28px; font-size: 36px; }
+.day-badge { z-index: 1; display: flex; width: 88px; height: 106px; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #ffffff99; border-radius: 18px; background: #fff9; color: var(--green-800); }
+.day-badge span, .day-badge small { font-size: 11px; }
+.day-badge strong { font-family: "Mali", sans-serif; font-size: 36px; line-height: 1.05; }
+.game-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, .92fr); gap: 22px; margin-top: 26px; align-items: start; }
+.farm-column, .side-column { min-width: 0; }
+.section-heading, .tool-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.section-heading { margin: 0 0 12px; }
+.section-heading h2, .tool-heading h3, .panel h2, .learning-heading h2 { margin: 0; font-family: "Mali", sans-serif; font-size: 19px; line-height: 1.3; }
+.weather-pill { padding: 6px 11px; border: 1px solid #e7e9da; border-radius: 20px; background: white; color: #6b816a; font-size: 11px; }
+.farm-scene { min-height: 365px; overflow: hidden; position: relative; padding: 17px 18px 10px; border: 5px solid #f4e3bf; border-radius: 18px; background: linear-gradient(180deg,#bfe2e8 0 24%, #b4d993 24% 100%); box-shadow: inset 0 0 0 1px #fff9, var(--shadow); }
+.farm-scene::before { content: ""; position: absolute; inset: 24% 0 0; background-image: radial-gradient(ellipse at 15% 82%, #90c57a 0 12%, transparent 13%), radial-gradient(ellipse at 92% 70%, #98ca80 0 17%, transparent 18%); opacity: .7; pointer-events: none; }
+.scene-label { position: relative; z-index: 1; display: flex; justify-content: space-between; color: #476944; font-size: 12px; font-weight: 600; }
+.scene-hint { color: #647d60; font-size: 10px; font-weight: 400; }
+.plot-grid { position: relative; z-index: 1; width: min(390px, 100%); display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px auto 15px; }
+.plot { min-height: 65px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid #b5804f; border-radius: 13px; background: repeating-linear-gradient(0deg,#956742 0 6px,#a9794e 6px 11px); color: #fff8e9; cursor: pointer; box-shadow: 0 3px 0 #755331; transition: transform .12s, filter .12s; }
+.plot:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.plot.empty::after { content: "+"; position: absolute; top: 3px; right: 7px; color: #f8e6c6; font-size: 14px; opacity: .8; }
+.plot .crop-icon { font-size: 26px; line-height: 1; }
+.plot .plot-caption { max-width: 95%; overflow: hidden; color: #fff5df; font-size: 9px; white-space: nowrap; text-overflow: ellipsis; }
+.plot .water-mark { position: absolute; top: 3px; left: 5px; font-size: 10px; }
+.plot .crop-progress { position: absolute; right: 7px; bottom: 4px; left: 7px; height: 3px; overflow: hidden; border-radius: 3px; background: #fff6; }
+.plot .crop-progress i { display: block; height: 100%; border-radius: inherit; background: #b7ee85; transition: width .4s linear; }
+.plot.ready { border-color: #e0b644; background: repeating-linear-gradient(0deg,#8c713e 0 6px,#a5864a 6px 11px); animation: ready-pulse 1.5s ease-in-out infinite alternate; }
+@keyframes ready-pulse { to { box-shadow: 0 3px 0 #755331, 0 0 0 3px #f4ce6255; } }
+.animal-heading { position: relative; z-index: 1; display: flex; justify-content: space-between; margin: 4px 0 7px; color: #476944; font-size: 11px; font-weight: 600; }
+.animal-heading span:last-child { color: #6b816a; font-size: 10px; }
+.animal-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.animal-card { min-width: 0; display: grid; grid-template-columns: 29px minmax(0,1fr); align-items: center; gap: 4px 7px; padding: 8px; border: 2px solid #fff9d8; border-radius: 13px; background: #fff8db; box-shadow: 0 3px 0 #dfbf77; color: #534734; transition: .15s ease; }
+.animal-card.ready { border-color: #dfc06c; background: #fff5c9; }
+.animal-emoji { grid-row: span 1; font-size: 24px; }
+.animal-info { min-width: 0; }
+.animal-info strong, .animal-info small { display: block; }
+.animal-info strong { font-size: 10px; }
+.animal-info small { overflow: hidden; color: #8c8068; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.animal-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; }
+.animal-action { flex: 1; min-height: 23px; padding: 4px 5px; border: 0; border-radius: 8px; background: #e8f0d7; color: #56744b; font-size: 8px; white-space: nowrap; cursor: pointer; }
+.animal-action:hover:not(:disabled) { background: #dceacb; }
+.animal-action:disabled { opacity: .65; cursor: not-allowed; }
+.animal-action.hidden { display: none; }
+.farm-path { position: relative; z-index: 1; display: flex; justify-content: space-around; margin-top: 8px; opacity: .8; font-size: 18px; }
+.tool-tray, .panel { border: 1px solid var(--line); border-radius: 17px; background: #fff; box-shadow: var(--shadow); }
+.tool-tray { margin-top: 17px; padding: 16px; }
+.tool-heading { margin-bottom: 12px; }
+.tool-heading h3 { font-size: 17px; }
+.tool-heading > span { color: var(--muted); font-size: 10px; }
+.tool-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tool-button { min-height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 5px; border: 1px solid #e8eadf; border-radius: 13px; background: #fcfcf7; color: #61705d; cursor: pointer; transition: .15s ease; }
+.tool-button > span { font-size: 21px; }
+.tool-button strong { font-size: 10px; font-weight: 500; }
+.tool-button small { color: #8c9588; font-size: 9px; }
+.tool-button:hover { border-color: #b5d0aa; transform: translateY(-1px); }
+.tool-button.active { border-color: var(--green-600); background: var(--green-50); box-shadow: inset 0 0 0 1px var(--green-600); color: var(--green-800); }
+.game-message { min-height: 21px; margin: 11px 2px 0; color: #62735d; font-size: 11px; }
+.game-message.error { color: #b45037; }
+.timer-note { margin: 8px 2px 0; color: #75816f; font-size: 10px; }
+.side-column { display: grid; gap: 16px; }
+.panel { padding: 16px; }
+.panel-title { display: flex; align-items: center; gap: 10px; }
+.panel-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: #f7f0dc; font-size: 21px; }
+.panel h2 { font-size: 15px; }
+.panel .eyebrow { margin-bottom: 2px; font-size: 9px; }
+.ledger-section { margin-top: 20px; }
+.ledger-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 15px 0; }
+.ledger-total { min-width: 0; display: flex; flex-direction: column; gap: 5px; padding: 11px 13px; border: 1px solid #e8e9dc; border-radius: 12px; background: #fcfcf7; }
+.ledger-total span { color: #788477; font-size: 10px; }
+.ledger-total strong { color: #456b48; font-size: 14px; }
+.ledger-total.expense strong { color: #ad644c; }
+.ledger-total.balance strong { color: #a1742c; }
+.ledger-subheading { margin: 17px 0 7px; color: #53644e; font-size: 12px; }
+.ledger-list { display: grid; gap: 5px; max-height: 340px; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+.ledger-row { display: grid; grid-template-columns: 72px 58px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 9px; background: #f7f8f2; font-size: 10px; }
+.ledger-row time { color: #879181; font-size: 9px; }
+.ledger-type { width: fit-content; padding: 3px 6px; border-radius: 8px; background: #e8f3e4; color: #4a8051; font-size: 9px; }
+.ledger-row.expense .ledger-type { background: #faece5; color: #a65c44; }
+.ledger-description { min-width: 0; color: #586653; overflow-wrap: anywhere; }
+.ledger-row strong { color: #4d8251; font-size: 10px; white-space: nowrap; }
+.ledger-row.expense strong { color: #ad644c; }
+.ledger-empty { padding: 18px; color: #849082; text-align: center; font-size: 11px; }
+.ledger-note { margin: 11px 0 0; color: #7d8878; font-size: 10px; line-height: 1.6; }
+.order-copy { margin: 11px 0; color: #768170; font-size: 11px; line-height: 1.55; }
+.order-list { display: grid; gap: 6px; margin: 9px 0 12px; }
+.order-item { display: flex; justify-content: space-between; padding: 7px 9px; border-radius: 9px; background: #f6f7ef; color: #566450; font-size: 11px; }
+.order-item small { color: #8b9488; }
+.order-item.fulfilled { background: #edf5e6; color: var(--green-700); }
+.primary-button, .secondary-button { border: 0; border-radius: 11px; font-weight: 500; cursor: pointer; transition: .15s; }
+.primary-button { padding: 10px 12px; background: var(--green-700); color: white; }
+.tool-tray > .primary-button { margin-top: 8px; }
+.primary-button:hover:not(:disabled) { background: var(--green-800); transform: translateY(-1px); }
+.primary-button:disabled { opacity: .48; cursor: not-allowed; }
+.full-button { width: 100%; display: flex; justify-content: space-between; }
+.order-note { display: block; margin-top: 9px; color: #82907d; font-size: 9px; line-height: 1.5; }
+.market-panel { padding-bottom: 13px; }
+.market-panel .panel-title { margin-bottom: 10px; }
+.market-row { min-height: 33px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px dashed #edf0e7; color: #566350; font-size: 11px; }
+.market-row span { white-space: nowrap; }
+.market-row small { margin-left: 4px; color: #8b9687; }
+.market-row button { min-width: 59px; padding: 4px 8px; border: 1px solid #dfe9d7; border-radius: 8px; background: #f5f9f0; color: #4e7548; font-size: 10px; cursor: pointer; }
+.market-row button:hover { border-color: #a7c398; background: #eaf4e3; }
+.shop-label { margin: 5px 0 2px; color: #899283; font-size: 9px; }
+.stall-intro { margin: 2px 0 10px; color: #72816e; font-size: 10px; line-height: 1.55; }
+.stall-panel [data-stall-build] { width: 100%; }
+.stall-listings { display: grid; gap: 5px; margin-bottom: 8px; }
+.stall-listing { display: flex; justify-content: space-between; padding: 7px 9px; border-radius: 9px; background: #fff7e2; color: #665a3e; font-size: 10px; }
+.stall-listing strong { color: #9c762f; }
+.stall-empty { margin: 7px 0; color: #939b8c; font-size: 9px; }
+.stall-sale-options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px; }
+.stall-sell-button { min-width: 0; padding: 6px 4px; border: 1px solid #dfe9d7; border-radius: 8px; background: #f5f9f0; color: #4e7548; font-size: 9px; cursor: pointer; }
+.stall-sell-button:disabled { opacity: .5; cursor: not-allowed; }
+.shop-divider { height: 1px; margin: 9px 0 4px; background: #e8ecdf; }
+.reserve-tip { display: flex; gap: 7px; margin-top: 11px; padding: 9px; border-radius: 10px; background: #fff7e2; color: #87713f; font-size: 9px; line-height: 1.5; }
+.progress-section { margin-top: 30px; }
+.progress-heading { margin-bottom: 12px; }
+.progress-heading h2 { margin: 0; font-family: "Mali", sans-serif; font-size: 20px; }
+.progress-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 14px; align-items: stretch; }
+.upgrade-panel, .collection-panel { min-width: 0; }
+.upgrade-panel .panel-title, .collection-panel .panel-title { margin-bottom: 12px; }
+.upgrade-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.upgrade-card { min-height: 107px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 6px; padding: 10px; border: 1px solid #e8e4d7; border-radius: 13px; background: #fffcf3; color: #51624a; text-align: left; cursor: pointer; transition: .15s ease; }
+.upgrade-card:hover:not(:disabled) { transform: translateY(-2px); border-color: #acc99c; box-shadow: var(--shadow); }
+.upgrade-card.owned { border-color: #c9dfbb; background: #f0f7e9; cursor: default; }
+.upgrade-icon { font-size: 22px; }
+.upgrade-copy strong, .upgrade-copy small { display: block; }
+.upgrade-copy strong { font-size: 11px; }
+.upgrade-copy small { margin-top: 2px; color: #7d8977; font-size: 9px; line-height: 1.4; }
+.upgrade-price { align-self: flex-end; color: #a1742c; font-size: 9px; font-weight: 600; }
+.upgrade-card.owned .upgrade-price { color: #4c8551; }
+.collection-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.collection-heading > strong { color: #9c7d39; font-size: 11px; }
+.collection-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+.collection-card { min-width: 0; min-height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 7px 4px; border: 1px dashed #e2e4d9; border-radius: 11px; background: #fafaf6; text-align: center; }
+.collection-card.unlocked { border: 1px solid #d5e5c7; background: #f3f8e9; animation: collection-pop .35s ease-out; }
+@keyframes collection-pop { from { transform: scale(.88); } to { transform: scale(1); } }
+.collection-icon { font-size: 22px; filter: grayscale(1); opacity: .48; }
+.collection-card.unlocked .collection-icon { filter: none; opacity: 1; }
+.collection-card strong { color: #63715c; font-size: 9px; line-height: 1.2; }
+.collection-card small { color: #8a9281; font-size: 8px; line-height: 1.3; }
+.collection-card.unlocked small { color: #5b8252; }
+.learning-section { margin-top: 38px; }
+.learning-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 15px; }
+.learning-heading h2 { font-size: 22px; }
+.learning-heading > div:first-child > p:last-child { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.knowledge-score { display: grid; grid-template-columns: auto auto; align-items: center; gap: 0 7px; padding: 9px 14px; border: 1px solid #f0dfb1; border-radius: 13px; background: #fff8e7; }
+.knowledge-score span { grid-row: span 2; font-size: 24px; }
+.knowledge-score strong { color: #a37a2d; font-size: 18px; line-height: 1; }
+.knowledge-score small { color: #9c8b65; font-size: 9px; }
+.lesson-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.lesson-card { min-height: 107px; position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 12px; border: 1px solid #e9e9dc; border-radius: 14px; background: #fff; text-align: left; cursor: pointer; transition: .15s; }
+.lesson-card:hover { border-color: #abc99e; transform: translateY(-2px); box-shadow: var(--shadow); }
+.lesson-card.completed { border-color: #c8dfbe; background: #f4f9ef; }
+.lesson-number { color: #89a380; font-size: 9px; }
+.lesson-card strong { color: #4d634b; font-size: 11px; line-height: 1.35; }
+.lesson-card .lesson-icon { position: absolute; top: 8px; right: 10px; font-size: 17px; }
+.lesson-card .lesson-status { align-self: flex-end; color: #9da69a; font-size: 9px; }
+.lesson-card.completed .lesson-status { color: #4d8952; }
+.report-workshop { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 15px 19px; border: 1px dashed #d8c99e; border-radius: 16px; background: #fffaf0; }
+.workshop-art { font-size: 32px; }
+.workshop-copy { flex: 1; }
+.workshop-copy .eyebrow { margin-bottom: 2px; }
+.workshop-copy h3 { margin: 0 0 3px; font-family: "Mali", sans-serif; font-size: 15px; }
+.workshop-copy p:last-child { margin: 0; color: #7d8270; font-size: 10px; }
+.secondary-button { padding: 9px 13px; background: #f3e5be; color: #75603b; font-size: 11px; }
+.secondary-button:hover { background: #ead89f; }
+.sufficiency-strip { display: flex; align-items: center; gap: 20px; margin-top: 26px; padding: 18px 21px; border: 1px solid #dfe9d7; border-radius: 17px; background: #edf5e7; }
+.sufficiency-icon { font-size: 32px; }
+.sufficiency-strip > div:nth-child(2) { min-width: 190px; }
+.sufficiency-strip h2 { margin: 0; font-family: "Mali", sans-serif; font-size: 15px; }
+.principle { flex: 1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 8px; padding-left: 15px; border-left: 1px solid #d4e2ca; }
+.principle span { grid-row: span 2; font-size: 20px; }
+.principle strong { color: #456b48; font-size: 10px; }
+.principle small { color: #788b72; font-size: 9px; }
+footer { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding: 11px 4px 0; color: #849082; font-size: 10px; }
+footer button { border: 0; background: transparent; color: #849082; font-size: 10px; text-decoration: underline; cursor: pointer; }
+.modal { width: min(590px, calc(100vw - 28px)); max-height: min(86vh, 780px); overflow: auto; padding: 0; border: 0; border-radius: 21px; background: var(--cream); color: var(--ink); box-shadow: 0 25px 90px #1f382c55; }
+.modal::backdrop { background: #20372bb8; backdrop-filter: blur(3px); }
+.modal-close { position: sticky; z-index: 1; float: right; top: 10px; width: 34px; height: 34px; margin: 12px 12px -45px 0; border: 0; border-radius: 50%; background: #fff; color: #687766; font-size: 24px; line-height: 1; cursor: pointer; }
+#lesson-content, #workshop-content { padding: 27px 28px 28px; }
+.modal-hero { margin: -27px -28px 20px; padding: 26px 28px 20px; background: linear-gradient(130deg,#dcefd3,#f1f3db); }
+.modal-hero .eyebrow { color: #60835a; }
+.modal-hero h2 { margin: 0; font-family: "Mali", sans-serif; font-size: 22px; }
+.lesson-body { color: #52614f; font-size: 13px; line-height: 1.75; white-space: pre-line; }
+.lesson-fact { margin: 15px 0; padding: 12px 14px; border-left: 4px solid #93b979; border-radius: 0 10px 10px 0; background: #eff5e9; color: #5b7153; font-size: 12px; line-height: 1.65; }
+.quiz-block { margin-top: 20px; padding-top: 17px; border-top: 1px solid #e8e7d8; }
+.quiz-block h3, .workshop-form h3 { margin: 0 0 11px; font-family: "Mali", sans-serif; font-size: 16px; }
+.quiz-option { width: 100%; display: flex; align-items: center; gap: 9px; margin: 7px 0; padding: 10px 12px; border: 1px solid #e4e6d9; border-radius: 11px; background: #fff; color: #53614f; text-align: left; font-size: 12px; cursor: pointer; }
+.quiz-option:hover:not(:disabled) { border-color: #afc99f; background: #f7fbf3; }
+.quiz-option.correct { border-color: #8fc28b; background: #e9f5e6; color: #397345; }
+.quiz-option.wrong { border-color: #e6aa94; background: #fff0e8; color: #a6573f; }
+.quiz-feedback { min-height: 20px; margin: 8px 0; color: #60725a; font-size: 11px; }
+.quiz-feedback.error { color: #b45037; }
+.modal-reward { color: #9b762c; font-size: 11px; font-weight: 500; }
+.workshop-modal { width: min(820px, calc(100vw - 28px)); }
+.workshop-form label { display: block; margin: 12px 0 5px; color: #5d6e58; font-size: 11px; }
+.workshop-form input, .workshop-form textarea { width: 100%; padding: 10px 12px; border: 1px solid #dedfcf; border-radius: 10px; background: white; color: var(--ink); font: inherit; font-size: 12px; }
+.workshop-form textarea { min-height: 96px; resize: vertical; }
+.workshop-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.workshop-note { margin: 11px 0; padding: 10px 12px; border-radius: 10px; background: #fff3d4; color: #7c6a43; font-size: 10px; line-height: 1.6; }
+.workshop-result { margin-top: 14px; padding: 13px; border-radius: 11px; background: #edf5e7; color: #52714c; font-size: 11px; }
+.report-intro { margin-bottom: 17px; }
+.report-part { margin: 14px 0; padding: 15px; border: 1px solid #e8e8d9; border-radius: 14px; background: #fff; }
+.report-part h3 { margin: 0 0 10px; color: var(--green-800); font-family: "Mali", sans-serif; font-size: 15px; }
+.report-fields, .source-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.report-field.full { grid-column: 1 / -1; }
+.report-form textarea { min-height: 82px; }
+.report-help { margin: 6px 0; color: #778371; font-size: 10px; line-height: 1.5; }
+.source-card { min-width: 0; margin: 12px 0; padding: 12px; border: 1px solid #e6e8dc; border-radius: 12px; }
+.source-card legend { padding: 0 6px; color: #5b7655; font-size: 11px; font-weight: 600; }
+.source-card select { width: 100%; padding: 9px 10px; border: 1px solid #dedfcf; border-radius: 9px; background: white; color: var(--ink); font: inherit; font-size: 11px; }
+.source-card input { padding: 8px 9px; }
+.text-button { padding: 5px 8px; border: 0; background: transparent; color: #9a6659; font-size: 10px; text-decoration: underline; cursor: pointer; }
+.text-button:disabled { color: #aab0a6; cursor: not-allowed; }
+.report-actions { position: sticky; z-index: 2; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0 4px; background: linear-gradient(0deg,var(--cream) 85%,transparent); }
+.report-actions button { flex: 1; min-width: 135px; }
+.report-feedback { min-height: 20px; margin: 5px 0; color: #52714c; font-size: 11px; }
+.report-preview { margin-top: 16px; padding: 12px; border: 1px solid #dfe4d5; border-radius: 12px; background: white; }
+.report-preview[hidden] { display: none; }
+.report-preview .report-page { min-height: 0; padding: 20px 8px; border-bottom: 1px dashed #d9dece; }
+.report-preview .report-page h1, .report-preview .report-page h2 { color: #405a3c; text-align: center; }
+.report-preview .report-cover { min-height: 330px; justify-content: center; text-align: center; }
+.report-preview .report-cover h1 { margin: 35px 0; }
+.report-preview .report-blank { min-height: 170px; }
+.report-preview .report-signature { margin-top: 25px; text-align: right; }
+.report-preview li { margin: 4px 0; font-size: 11px; }
+.report-preview .report-page p { color: #3e4b3b; font-size: 11px; line-height: 1.8; }
+.toast { position: fixed; z-index: 5; right: 20px; bottom: 20px; max-width: min(360px, calc(100vw - 40px)); padding: 12px 17px; border-radius: 12px; background: #2f573c; color: white; box-shadow: 0 10px 35px #20372b44; font-size: 12px; opacity: 0; pointer-events: none; transform: translateY(9px); transition: .2s ease; }
+.toast.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 950px) {
+  .app-shell { padding-right: 18px; padding-left: 18px; }
+  .game-layout { grid-template-columns: minmax(0, 1.3fr) minmax(270px, .9fr); gap: 14px; }
+  .banner-art { right: 110px; }
+  .lesson-grid { grid-template-columns: repeat(4, 1fr); }
+  .upgrade-grid { grid-template-columns: 1fr; }
+  .upgrade-card { min-height: 79px; }
+  .sufficiency-strip { flex-wrap: wrap; gap: 12px; }
+  .sufficiency-strip > div:nth-child(2) { flex: 1; }
+}
+@media (max-width: 700px) {
+  .app-shell { padding: 0 12px 20px; }
+  .topbar { height: 68px; gap: 8px; }
+  .brand-mark { width: 39px; height: 39px; font-size: 22px; }
+  .brand strong { font-size: 15px; }
+  .brand small { font-size: 9px; }
+  .top-stats { gap: 4px; }
+  .stat { min-height: 32px; gap: 3px; padding: 0 7px; font-size: 10px; }
+  .stat:nth-child(3) span:last-child { display: none; }
+  .icon-button { width: 34px; height: 34px; }
+  .welcome-banner { min-height: 170px; padding: 20px; }
+  .welcome-banner h1 { font-size: 25px; }
+  .welcome-copy { max-width: 280px; font-size: 11px; }
+  .banner-art { right: 80px; bottom: 2px; font-size: 29px; opacity: .8; }
+  .banner-art span:first-child { font-size: 25px; margin-right: 8px; }
+  .day-badge { width: 62px; height: 78px; }
+  .day-badge strong { font-size: 29px; }
+  .day-badge small { font-size: 8px; }
+  .game-layout { grid-template-columns: 1fr; }
+  .side-column { grid-template-columns: 1fr 1fr; align-items: start; }
+  .panel { padding: 12px; }
+  .section-heading h2 { font-size: 17px; }
+  .weather-pill { font-size: 9px; }
+  .farm-scene { min-height: 350px; }
+  .plot-grid { gap: 6px; }
+  .plot { min-height: 60px; }
+  .animal-card { min-width: 0; flex: 1; padding: 7px; gap: 4px; }
+  .animal-emoji { font-size: 22px; }
+  .animal-info strong { font-size: 9px; }
+  .animal-action { font-size: 8px; }
+  .panel h2 { font-size: 13px; }
+  .panel-icon { width: 31px; height: 31px; font-size: 17px; }
+  .market-row { font-size: 9px; }
+  .market-row button { min-width: 47px; font-size: 9px; }
+  .market-row small { font-size: 8px; }
+  .learning-section { margin-top: 29px; }
+  .progress-layout { grid-template-columns: 1fr; }
+  .upgrade-grid { grid-template-columns: repeat(3, 1fr); }
+  .upgrade-card { min-height: 93px; padding: 8px; }
+  .progress-heading h2 { font-size: 17px; }
+  .collection-grid { grid-template-columns: repeat(5, 1fr); }
+  .learning-heading h2 { font-size: 18px; }
+  .learning-heading > div:first-child > p:last-child { font-size: 10px; }
+  .lesson-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .lesson-card { min-height: 98px; padding: 9px; }
+  .lesson-card strong { font-size: 10px; }
+  .report-workshop { flex-wrap: wrap; padding: 12px; }
+  .workshop-art { font-size: 25px; }
+  .workshop-copy { min-width: 55%; }
+  .workshop-copy h3 { font-size: 13px; }
+  .workshop-copy p:last-child { font-size: 9px; }
+  .report-workshop .secondary-button { margin-left: auto; }
+  .ledger-total { padding: 9px; }
+  .ledger-total strong { font-size: 12px; }
+  .ledger-row { grid-template-columns: 62px 52px minmax(0, 1fr) auto; gap: 6px; padding: 7px; font-size: 9px; }
+  .ledger-row strong { font-size: 9px; }
+  .sufficiency-strip { gap: 9px; padding: 14px; }
+  .sufficiency-icon { font-size: 25px; }
+  .sufficiency-strip > div:nth-child(2) { min-width: 140px; }
+  .sufficiency-strip h2 { font-size: 13px; }
+  .principle { min-width: 28%; padding-left: 7px; gap: 0 4px; }
+  .principle span { font-size: 16px; }
+  .principle strong { font-size: 9px; }
+  .principle small { font-size: 8px; }
+}
+@media (max-width: 430px) {
+  .top-stats .stat:nth-child(1) { display: none; }
+  .banner-art { right: 55px; font-size: 25px; }
+  .welcome-banner h1 { font-size: 22px; }
+  .side-column { grid-template-columns: 1fr; }
+  .ledger-summary { gap: 5px; }
+  .ledger-total { padding: 8px 6px; }
+  .ledger-total span { font-size: 9px; }
+  .ledger-total strong { font-size: 10px; }
+  .ledger-row { grid-template-columns: 48px 45px minmax(0, 1fr) auto; gap: 4px; padding: 7px 5px; }
+  .ledger-row time { font-size: 8px; }
+  .ledger-type { padding: 3px 4px; font-size: 8px; }
+  .ledger-row strong { font-size: 8px; }
+  .tool-tray { padding: 12px; }
+  .tool-button { min-height: 75px; }
+  .tool-button strong { font-size: 9px; }
+  .learning-heading { align-items: flex-start; }
+  .upgrade-grid { gap: 5px; }
+  .upgrade-card { min-height: 100px; }
+  .upgrade-copy strong { font-size: 9px; }
+  .collection-card { min-height: 83px; }
+  .knowledge-score { padding: 6px 9px; }
+  .lesson-grid { grid-template-columns: repeat(2, 1fr); }
+  .workshop-fields { grid-template-columns: 1fr; }
+  .report-fields, .source-fields { grid-template-columns: 1fr; }
+  .report-field.full { grid-column: auto; }
+  .report-part { padding: 11px; }
+  .report-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  #lesson-content, #workshop-content { padding: 22px 19px; }
+  .modal-hero { margin: -22px -19px 17px; padding: 24px 19px 17px; }
+  footer { font-size: 9px; }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="บ้านสวนพอเพียง หน้าแรก">
+        <span class="brand-mark" aria-hidden="true">🌱</span>
+        <span><strong>บ้านสวนพอเพียง</strong><small>ฟาร์มสนุก ปลูกความรู้</small></span>
+      </a>
+      <div class="top-stats" aria-label="สถานะฟาร์ม">
+        <div class="stat"><span>☀️</span><span id="day-stat">วันที่ 1</span></div>
+        <div class="stat coin-stat"><span>🪙</span><strong id="coin-stat">30</strong><span>เหรียญ</span></div>
+        <div class="stat"><span>📚</span><strong id="lesson-stat">0/10</strong><span>บทเรียน</span></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome-banner">
+        <div>
+          <p class="eyebrow">ฟาร์มของเรา • เรียนรู้ไปด้วยกัน</p>
+          <h1>ปลูกผัก เลี้ยงสัตว์<br><span>เขียนรายงานให้เป็น!</span></h1>
+          <p class="welcome-copy">ทำฟาร์มอย่างพอดี เก็บความรู้ให้ครบ แล้วสร้างรายงานฉบับสวนของตัวเอง</p>
+        </div>
+        <div class="banner-art" aria-hidden="true"><span>☁️</span><span>🏡</span><span>🌳</span><span>🐓</span></div>
+        <div class="day-badge"><span>วันที่</span><strong id="banner-day">1</strong><small>ฤดูใบไม้ผลิ</small></div>
+      </section>
+
+      <div class="game-layout">
+        <section class="farm-column" aria-label="พื้นที่ฟาร์ม">
+          <div class="section-heading">
+            <div><p class="eyebrow">บ้านสวนของฉัน</p><h2>แปลงผักและคอกสัตว์</h2></div>
+            <span class="weather-pill">🌤️ อากาศแจ่มใส</span>
+          </div>
+          <div class="farm-scene">
+            <div class="scene-label"><span>🌿 สวนผัก</span><span class="scene-hint">เลือกเครื่องมือ แล้วแตะช่องแปลง</span></div>
+            <div class="plot-grid" id="plot-grid" aria-label="แปลงผัก"></div>
+            <div class="animal-heading"><span>🐾 คอกสัตว์</span><span id="feed-count">🌾 อาหาร 2</span></div>
+            <div class="animal-grid" id="animal-grid" aria-label="คอกสัตว์"></div>
+            <div class="farm-path" aria-hidden="true"><span>🪴</span><span>🧺</span><span>🌼</span><span>🪴</span></div>
+          </div>
+
+          <div class="tool-tray">
+            <div class="tool-heading"><div><p class="eyebrow">เลือกเครื่องมือ</p><h3>ลงมือทำฟาร์ม</h3></div><span id="tool-hint">เลือกเมล็ดแล้วแตะแปลงว่าง</span></div>
+            <div class="tool-buttons" role="group" aria-label="เครื่องมือทำฟาร์ม">
+              <button class="tool-button active" data-tool="plant-carrot" type="button"><span>🥕</span><strong>ปลูกแครอท</strong><small id="carrot-seeds">เมล็ด 3</small></button>
+              <button class="tool-button" data-tool="plant-tomato" type="button"><span>🍅</span><strong>ปลูกมะเขือเทศ</strong><small id="tomato-seeds">เมล็ด 2</small></button>
+              <button class="tool-button" data-tool="plant-lettuce" type="button"><span>🥬</span><strong>ปลูกผักกาด</strong><small id="lettuce-seeds">เมล็ด 2</small></button>
+              <button class="tool-button" data-tool="plant-corn" type="button"><span>🌽</span><strong>ปลูกข้าวโพด</strong><small id="corn-seeds">เมล็ด 1</small></button>
+              <button class="tool-button" data-tool="plant-strawberry" type="button"><span>🍓</span><strong>ปลูกสตรอว์เบอร์รี</strong><small id="strawberry-seeds">เมล็ด 1</small></button>
+              <button class="tool-button" data-tool="plant-pumpkin" type="button"><span>🎃</span><strong>ปลูกฟักทอง</strong><small id="pumpkin-seeds">เมล็ด 1</small></button>
+              <button class="tool-button" data-tool="water" type="button"><span>💧</span><strong>รดน้ำ</strong><small>ให้ผักโต</small></button>
+              <button class="tool-button" data-tool="harvest" type="button"><span>🧺</span><strong>เก็บเกี่ยว</strong><small>เมื่อสุกแล้ว</small></button>
+            </div>
+            <p class="game-message" id="game-message" role="status" aria-live="polite">เริ่มจากปลูกผัก แล้วรดน้ำให้แปลงเติบโตนะ!</p>
+            <p class="timer-note">⏱️ ผักโต 45 วิ–2.5 นาที • รดน้ำแล้วรอเก็บเกี่ยว • เวลานับต่อแม้ปิดเกม</p>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel order-panel">
+            <div class="panel-title"><span class="panel-icon">📦</span><div><p class="eyebrow">คำสั่งซื้อชุมชน</p><h2>ตะกร้าจากเพื่อนบ้าน</h2></div></div>
+            <p class="order-copy">รวบรวมผลผลิตตามรายการ ส่งของแล้วรับเหรียญไปต่อยอดฟาร์ม</p>
+            <div id="order-list" class="order-list"></div>
+            <button class="primary-button full-button" id="deliver-order" type="button">ส่งตะกร้าสินค้า <span>→</span></button>
+            <small class="order-note" id="order-note">ส่งสำเร็จแล้วจะได้รับคำสั่งซื้อใหม่ทันที</small>
+          </section>
+
+          <section class="panel market-panel">
+            <div class="panel-title"><span class="panel-icon">🛒</span><div><p class="eyebrow">ตลาดชุมชน</p><h2>ซื้อของ / ขายผลผลิต</h2></div></div>
+            <div class="market-row"><span>🥕 แครอท <small id="carrot-stock">0</small></span><button data-sell="carrot" type="button">ขาย +8</button></div>
+            <div class="market-row"><span>🍅 มะเขือเทศ <small id="tomato-stock">0</small></span><button data-sell="tomato" type="button">ขาย +12</button></div>
+            <div class="market-row"><span>🥬 ผักกาด <small id="lettuce-stock">0</small></span><button data-sell="lettuce" type="button">ขาย +7</button></div>
+            <div class="market-row"><span>🌽 ข้าวโพด <small id="corn-stock">0</small></span><button data-sell="corn" type="button">ขาย +10</button></div>
+            <div class="market-row"><span>🍓 สตรอว์เบอร์รี <small id="strawberry-stock">0</small></span><button data-sell="strawberry" type="button">ขาย +14</button></div>
+            <div class="market-row"><span>🎃 ฟักทอง <small id="pumpkin-stock">0</small></span><button data-sell="pumpkin" type="button">ขาย +18</button></div>
+            <div class="market-row"><span>🥚 ไข่ <small id="egg-stock">0</small></span><button data-sell="egg" type="button">ขาย +6</button></div>
+            <div class="market-row"><span>🥛 นม <small id="milk-stock">0</small></span><button data-sell="milk" type="button">ขาย +10</button></div>
+            <div class="market-row"><span>🐑 ขนแกะ <small id="wool-stock">0</small></span><button data-sell="wool" type="button">ขาย +9</button></div>
+            <div class="market-row"><span>🪴 ปุ๋ยหมัก <small id="compost-stock">0</small></span><button data-sell="compost" type="button">ขาย +7</button></div>
+            <div class="shop-divider"></div>
+            <div class="market-row"><span>🌱 เมล็ดแครอท <small>2 เมล็ด</small></span><button data-buy="carrotSeed" type="button">ซื้อ 5</button></div>
+            <div class="market-row"><span>🌱 เมล็ดมะเขือเทศ <small>2 เมล็ด</small></span><button data-buy="tomatoSeed" type="button">ซื้อ 7</button></div>
+            <div class="market-row"><span>🌱 เมล็ดผักกาด <small>2 เมล็ด</small></span><button data-buy="lettuceSeed" type="button">ซื้อ 5</button></div>
+            <div class="market-row"><span>🌱 เมล็ดข้าวโพด <small>2 เมล็ด</small></span><button data-buy="cornSeed" type="button">ซื้อ 6</button></div>
+            <div class="market-row"><span>🌱 เมล็ดสตรอว์เบอร์รี <small>2 เมล็ด</small></span><button data-buy="strawberrySeed" type="button">ซื้อ 7</button></div>
+            <div class="market-row"><span>🌱 เมล็ดฟักทอง <small>2 เมล็ด</small></span><button data-buy="pumpkinSeed" type="button">ซื้อ 8</button></div>
+            <div class="market-row"><span>🌾 อาหารสัตว์ <small>2 กระสอบ</small></span><button data-buy="feed" type="button">ซื้อ 6</button></div>
+            <div class="shop-divider"></div>
+            <p class="shop-label">ซื้อสัตว์เข้าฟาร์ม</p>
+            <div class="market-row"><span>🐔 ไก่ <small id="chicken-count">1 ตัว</small></span><button data-buy-animal="chicken" type="button">ซื้อ 14</button></div>
+            <div class="market-row"><span>🐄 วัว <small id="cow-count">1 ตัว</small></span><button data-buy-animal="cow" type="button">ซื้อ 30</button></div>
+            <div class="market-row"><span>🐑 แกะ <small id="sheep-count">0 ตัว</small></span><button data-buy-animal="sheep" type="button">ซื้อ 26</button></div>
+            <div class="market-row"><span>🐖 หมู <small id="pig-count">0 ตัว</small></span><button data-buy-animal="pig" type="button">ซื้อ 22</button></div>
+            <div class="reserve-tip"><span>💡</span><span>กันเหรียญและเมล็ดพันธุ์ไว้บ้าง ฟาร์มจะมีภูมิคุ้มกันเมื่อถึงวันถัดไป</span></div>
+          </section>
+          <section class="panel stall-panel">
+            <div class="panel-title"><span class="panel-icon">🧺</span><div><p class="eyebrow">แผงขายของในฟาร์ม</p><h2>ร้านของฉัน</h2></div></div>
+            <div id="stall-content"></div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="progress-section" aria-label="อัปเกรดและของสะสม">
+        <div class="section-heading progress-heading">
+          <div><p class="eyebrow">สร้างฟาร์มในแบบของเรา</p><h2>อัปเกรดฟาร์ม &amp; อัลบั้มของสะสม</h2></div>
+          <span class="weather-pill">🪙 ลงทุนวันนี้ โตสบายวันหน้า</span>
+        </div>
+        <div class="progress-layout">
+          <div class="panel upgrade-panel">
+            <div class="panel-title"><span class="panel-icon">🛠️</span><div><p class="eyebrow">เลือกพัฒนาฟาร์ม</p><h2>ของอัปเกรด</h2></div></div>
+            <div id="upgrade-grid" class="upgrade-grid"></div>
+          </div>
+          <div class="panel collection-panel">
+            <div class="collection-heading"><div class="panel-title"><span class="panel-icon">🏅</span><div><p class="eyebrow">สะสมระหว่างเล่น</p><h2>อัลบั้มของเกษตรกร</h2></div></div><strong id="collection-count">0/5</strong></div>
+            <div id="collection-grid" class="collection-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ledger-section panel" aria-labelledby="ledger-heading">
+        <div class="panel-title"><span class="panel-icon">📒</span><div><p class="eyebrow">วางแผนการเงินในฟาร์ม</p><h2 id="ledger-heading">บัญชีรายรับ–รายจ่าย</h2></div></div>
+        <div class="ledger-summary" id="ledger-summary" aria-label="สรุปบัญชีฟาร์ม"></div>
+        <h3 class="ledger-subheading">รายการล่าสุด</h3>
+        <ul class="ledger-list" id="ledger-list" aria-live="polite"></ul>
+        <p class="ledger-note">ระบบบันทึกการซื้อ เมล็ดพันธุ์ สัตว์ และอัปเกรดเป็นรายจ่าย ส่วนการขาย รางวัล และทุนเริ่มต้นเป็นรายรับ โดยเก็บประวัติล่าสุด 20 รายการ</p>
+      </section>
+
+      <section class="learning-section">
+        <div class="learning-heading">
+          <div><p class="eyebrow">สมุดนักค้นคว้า • ภาษาไทย ม.1</p><h2>ภารกิจรายงานฉบับสวนของฉัน</h2><p>เรียนรู้ทีละเรื่อง ทำแบบทบทวน แล้วสะสมดาวความรู้</p></div>
+          <div class="knowledge-score"><span>⭐</span><strong id="star-stat">0</strong><small>ดาวความรู้</small></div>
+        </div>
+        <div class="lesson-grid" id="lesson-grid"></div>
+        <div class="report-workshop">
+          <div class="workshop-art" aria-hidden="true">📒✏️</div>
+          <div class="workshop-copy"><p class="eyebrow">กิจกรรมฝึกปฏิบัติ</p><h3>เขียนรายงานฉบับสมบูรณ์</h3><p>ฝึกทำปก คำนำ สารบัญ เนื้อหา สรุป และบรรณานุกรม พร้อมดาวน์โหลดหรือพิมพ์รายงาน</p></div>
+          <button class="secondary-button" id="open-workshop" type="button">เริ่มเขียนรายงาน <span>→</span></button>
+        </div>
+      </section>
+
+      <section class="sufficiency-strip">
+        <div class="sufficiency-icon">🌾</div>
+        <div><p class="eyebrow">เติบโตอย่างพอดี</p><h2>ฟาร์มพอเพียง เรียนรู้รอบด้าน</h2></div>
+        <div class="principle"><span>⚖️</span><strong>พอประมาณ</strong><small>ปลูกและใช้เท่าที่จำเป็น</small></div>
+        <div class="principle"><span>🧠</span><strong>มีเหตุผล</strong><small>คิดต้นทุนก่อนซื้อขาย</small></div>
+        <div class="principle"><span>🧺</span><strong>มีภูมิคุ้มกัน</strong><small>สำรองเมล็ดและอาหารสัตว์</small></div>
+      </section>
+    </main>
+    <footer><span>บ้านสวนพอเพียง</span><span>เรียนรู้ • ลงมือทำ • แบ่งปัน</span><button id="reset-game" type="button">เริ่มฟาร์มใหม่</button></footer>
+  </div>
+
+  <dialog id="lesson-dialog" class="modal">
+    <form method="dialog"><button class="modal-close" aria-label="ปิด">×</button></form>
+    <div id="lesson-content"></div>
+  </dialog>
+  <dialog id="workshop-dialog" class="modal workshop-modal">
+    <form method="dialog"><button class="modal-close" aria-label="ปิด">×</button></form>
+    <div id="workshop-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+"use strict";
+
+const STORAGE_KEY = "baan-suan-por-piang-v1";
+const DAY_LENGTH_MS = 5 * 60 * 1000;
+const STARTING_STATE = {
+  day: 1,
+  dayStartedAt: 0,
+  coins: 30,
+  ledger: { income: 0, expense: 0, entries: [] },
+  tool: "plant-carrot",
+  stock: { carrot: 0, tomato: 0, lettuce: 0, corn: 0, strawberry: 0, pumpkin: 0, egg: 0, milk: 0, wool: 0, compost: 0 },
+  seeds: { carrot: 3, tomato: 2, lettuce: 2, corn: 1, strawberry: 1, pumpkin: 1 },
+  feed: 2,
+  plots: Array.from({ length: 12 }, () => null),
+  animals: {
+    chicken: { adults: 1, young: 0, readyAt: null, readyYield: 0, breedReadyAt: null, youngReadyAt: null },
+    cow: { adults: 1, young: 0, readyAt: null, readyYield: 0, breedReadyAt: null, youngReadyAt: null },
+    sheep: { adults: 0, young: 0, readyAt: null, readyYield: 0, breedReadyAt: null, youngReadyAt: null },
+    pig: { adults: 0, young: 0, readyAt: null, readyYield: 0, breedReadyAt: null, youngReadyAt: null }
+  },
+  orderIndex: 0,
+  completedLessons: [],
+  stars: 0,
+  workshopDone: false,
+  upgrades: { sprinkler: false, greenhouse: false, land: false, stall: false },
+  stats: { harvests: 0, deliveries: 0, eggs: 0, milk: 0, wool: 0, compost: 0, stallSales: 0 },
+  collections: [],
+  stallListings: [],
+  report: {}
+};
+
+const CROPS = {
+  carrot: { name: "แครอท", emoji: "🥕", growMs: 60_000, legacyDays: 2, price: 8 },
+  tomato: { name: "มะเขือเทศ", emoji: "🍅", growMs: 120_000, legacyDays: 3, price: 12 },
+  lettuce: { name: "ผักกาด", emoji: "🥬", growMs: 45_000, price: 7 },
+  corn: { name: "ข้าวโพด", emoji: "🌽", growMs: 75_000, price: 10 },
+  strawberry: { name: "สตรอว์เบอร์รี", emoji: "🍓", growMs: 90_000, price: 14 },
+  pumpkin: { name: "ฟักทอง", emoji: "🎃", growMs: 150_000, price: 18 }
+};
+const UPGRADES = {
+  sprinkler: { name: "สปริงเกลอร์", emoji: "💦", cost: 45, description: "ปลูกปุ๊บ รดน้ำอัตโนมัติ" },
+  greenhouse: { name: "โรงเรือน", emoji: "🏡", cost: 60, description: "ผักโตเร็วขึ้น 25%" },
+  land: { name: "ขยายที่ดิน", emoji: "🪵", cost: 40, description: "เพิ่มแปลงปลูกอีก 4 ช่อง" },
+  stall: { name: "แผงขายของ", emoji: "🧺", cost: 25, description: "ตั้งร้าน ขายได้ราคาดีกว่า" }
+};
+const SPECIES = {
+  chicken: { name: "ไก่", emoji: "🐔", cost: 14, product: "egg", productMs: 60_000 },
+  cow: { name: "วัว", emoji: "🐄", cost: 30, product: "milk", productMs: 120_000 },
+  sheep: { name: "แกะ", emoji: "🐑", cost: 26, product: "wool", productMs: 120_000 },
+  pig: { name: "หมู", emoji: "🐖", cost: 22, product: "compost", productMs: 90_000 }
+};
+const COLLECTIONS = [
+  { id: "first-harvest", name: "มือใหม่เก็บเกี่ยว", emoji: "🥕", hint: "เก็บผักครั้งแรก", test: game => game.stats.harvests >= 1 },
+  { id: "animal-friend", name: "เพื่อนรักสัตว์", emoji: "🐣", hint: "เก็บไข่และนมอย่างละ 1", test: game => game.stats.eggs >= 1 && game.stats.milk >= 1 },
+  { id: "little-researcher", name: "นักค้นคว้าตัวจิ๋ว", emoji: "🔎", hint: "ทำแบบทบทวน 3 บท", test: game => game.completedLessons.length >= 3 },
+  { id: "community-helper", name: "ขวัญใจชุมชน", emoji: "📦", hint: "ส่งตะกร้า 3 ครั้ง", test: game => game.stats.deliveries >= 3 },
+  { id: "farm-designer", name: "นักออกแบบฟาร์ม", emoji: "🌻", hint: "ซื้ออัปเกรดฟาร์มชิ้นแรก", test: game => Object.values(game.upgrades).some(Boolean) },
+  { id: "market-star", name: "พ่อค้าแม่ค้าตัวจริง", emoji: "🪙", hint: "ขายของจากแผง 3 ชิ้น", test: game => game.stats.stallSales >= 3 }
+];
+const PRODUCTS = {
+  carrot: { name: "แครอท", emoji: "🥕", price: 8 },
+  tomato: { name: "มะเขือเทศ", emoji: "🍅", price: 12 },
+  lettuce: { name: "ผักกาด", emoji: "🥬", price: 7 },
+  corn: { name: "ข้าวโพด", emoji: "🌽", price: 10 },
+  strawberry: { name: "สตรอว์เบอร์รี", emoji: "🍓", price: 14 },
+  pumpkin: { name: "ฟักทอง", emoji: "🎃", price: 18 },
+  egg: { name: "ไข่", emoji: "🥚", price: 6 },
+  milk: { name: "นม", emoji: "🥛", price: 10 },
+  wool: { name: "ขนแกะ", emoji: "🧶", price: 9 },
+  compost: { name: "ปุ๋ยหมัก", emoji: "🪴", price: 7 }
+};
+const SOURCE_TYPES = {
+  book: {
+    label: "หนังสือทั่วไป",
+    fields: [["author", "ผู้แต่ง", true], ["year", "ปีพิมพ์", true], ["title", "ชื่อเรื่อง", true], ["edition", "พิมพ์ครั้งที่ (ถ้ามี)", false], ["place", "สถานที่พิมพ์", true], ["publisher", "สำนักพิมพ์", true]]
+  },
+  noAuthor: {
+    label: "หนังสือไม่มีชื่อผู้แต่ง",
+    fields: [["title", "ชื่อเรื่อง", true], ["edition", "พิมพ์ครั้งที่ (ถ้ามี)", false], ["year", "ปีพิมพ์", true], ["place", "สถานที่พิมพ์", true], ["publisher", "สำนักพิมพ์", true]]
+  },
+  translation: {
+    label: "หนังสือแปล",
+    fields: [["author", "ผู้แต่งต้นฉบับ", true], ["year", "ปีพิมพ์ฉบับแปล", true], ["title", "ชื่อเรื่องฉบับแปล", true], ["originalTitle", "ชื่อต้นฉบับ", true], ["translator", "ชื่อผู้แปล", true], ["place", "สถานที่พิมพ์", true], ["publisher", "สำนักพิมพ์", true], ["originalYear", "ปีพิมพ์ต้นฉบับ", true]]
+  },
+  onlineBook: {
+    label: "หนังสือ/เอกสารออนไลน์",
+    fields: [["author", "ผู้แต่ง", true], ["year", "ปีพิมพ์", true], ["title", "ชื่อเรื่อง", true], ["edition", "พิมพ์ครั้งที่ (ถ้ามี)", false], ["place", "สถานที่พิมพ์", true], ["publisher", "สำนักพิมพ์", true], ["url", "URL", true]]
+  },
+  journal: {
+    label: "บทความวารสาร",
+    fields: [["author", "ผู้แต่ง", true], ["year", "ปีพิมพ์", true], ["article", "ชื่อบทความ", true], ["journal", "ชื่อวารสาร", true], ["volume", "ปีที่/เล่มที่", true], ["issue", "ฉบับที่", true], ["pages", "เลขหน้า", true]]
+  },
+  doi: {
+    label: "บทความวารสารที่มี DOI",
+    fields: [["author", "ผู้แต่ง", true], ["year", "ปีพิมพ์", true], ["article", "ชื่อบทความ", true], ["journal", "ชื่อวารสาร", true], ["volume", "ปีที่/เล่มที่", true], ["issue", "ฉบับที่", true], ["pages", "เลขหน้า", true], ["doi", "DOI", true]]
+  },
+  website: {
+    label: "บทความ/ข้อมูลจากเว็บไซต์",
+    fields: [["author", "ผู้แต่ง/หน่วยงาน", true], ["year", "ปีพิมพ์", true], ["title", "ชื่อบทความ", true], ["retrieved", "วันสืบค้น", true], ["url", "URL", true]]
+  }
+};
+const ORDERS = [
+  { items: { carrot: 2, egg: 1 }, reward: 25 },
+  { items: { tomato: 2, corn: 1, milk: 1 }, reward: 39 },
+  { items: { strawberry: 2, wool: 1, egg: 1 }, reward: 40 },
+  { items: { pumpkin: 1, compost: 1, lettuce: 2 }, reward: 39 }
+];
+const LESSONS = [
+  {
+    title: "รายงานคืออะไร", icon: "📖",
+    body: "การเขียนรายงาน คือการเสนอผลจากการศึกษาค้นคว้า โดยใช้ข้อมูลที่มีเหตุผลและน่าเชื่อถือ นำข้อมูลมาจัดระบบ วิเคราะห์ และเรียบเรียงให้ผู้อ่านเข้าใจเรื่องที่ศึกษาได้ชัดเจน",
+    fact: "รายงานที่ดีมีหัวข้อและจุดมุ่งหมายชัด ใช้ข้อมูลเกี่ยวข้อง จัดลำดับเป็นระบบ ใช้ภาษาเหมาะสม และบอกแหล่งที่มา",
+    question: "ข้อใดอธิบายการเขียนรายงานได้ถูกต้องที่สุด?",
+    options: ["รวบรวมข้อมูลแล้วเรียบเรียงอย่างเป็นระบบ พร้อมระบุแหล่งที่มา", "เขียนความคิดเห็นอย่างเดียวโดยไม่ต้องค้นข้อมูล", "คัดลอกข้อความจากเว็บมาต่อกัน"],
+    answer: 0, explain: "รายงานต้องใช้ข้อมูลที่น่าเชื่อถือ จัดระบบและระบุแหล่งข้อมูล"
+  },
+  {
+    title: "รายงาน 2 ประเภท", icon: "🗂️",
+    body: "รายงานทั่วไปเสนอข้อเท็จจริง ความคิดเห็น หรือผลการปฏิบัติงาน ส่วนรายงานวิชาการนำเสนอผลการศึกษา ค้นคว้า สำรวจ หรือวิเคราะห์เรื่องทางวิชาการอย่างมีแบบแผน",
+    fact: "ตัวอย่างรายงานทั่วไป: รายงานกิจกรรมวันภาษาไทย • ตัวอย่างรายงานวิชาการ: รายงานเรื่องชนิดของคำในภาษาไทย",
+    question: "รายงานผลการศึกษาชนิดของคำในภาษาไทยเป็นรายงานประเภทใด?",
+    options: ["รายงานทั่วไป", "รายงานวิชาการ", "รายงานข่าวประจำวัน"],
+    answer: 1, explain: "เป็นผลจากการศึกษาค้นคว้าเรื่องทางวิชาการ จึงเป็นรายงานวิชาการ"
+  },
+  {
+    title: "7 ขั้นตอนทำรายงาน", icon: "🪜",
+    body: "จำลำดับให้ได้: 1 เลือกเรื่อง 2 ค้นคว้าและรวบรวมแหล่งข้อมูล 3 วางโครงเรื่อง 4 อ่านและจดบันทึก 5 เรียบเรียง 6 เขียนบรรณานุกรม 7 เขียนส่วนประกอบและตรวจทาน",
+    fact: "การวางโครงเรื่องช่วยให้การค้นคว้าและการเขียนเป็นระบบ ไม่สับสนและไม่ออกนอกประเด็น เอกสารประกอบระบุว่าการอ่านและจดบันทึกข้อมูลใช้เวลามากที่สุด",
+    question: "ขั้นตอนใดช่วยวางกรอบหัวข้อหลักและหัวข้อย่อย?",
+    options: ["การเขียนบรรณานุกรม", "การวางโครงเรื่อง", "การเข้าเล่ม"],
+    answer: 1, explain: "การวางโครงเรื่องกำหนดหัวข้อหลักและหัวข้อย่อยให้เป็นแนวทาง"
+  },
+  {
+    title: "ส่วนประกอบ 3 ส่วน", icon: "📚",
+    body: "ส่วนต้น/ส่วนนอก: ปกนอก ปกใน คำนำ สารบัญ • ส่วนเนื้อหา: บทนำ เนื้อหา สรุป • ส่วนท้าย: ภาคผนวก บรรณานุกรม อภิธานศัพท์",
+    fact: "คำนำและสารบัญอยู่ส่วนต้น ส่วนสรุปอยู่ส่วนเนื้อหา ส่วนบรรณานุกรมอยู่ส่วนท้าย",
+    question: "ข้อใดเป็นองค์ประกอบของส่วนเนื้อหา?",
+    options: ["บทนำ เนื้อหา และสรุป", "ปกนอก คำนำ และสารบัญ", "ภาคผนวก บรรณานุกรม และอภิธานศัพท์"],
+    answer: 0, explain: "ส่วนเนื้อหาประกอบด้วยบทนำ เนื้อหา และสรุป"
+  },
+  {
+    title: "เรียงรูปเล่ม 10 ลำดับ", icon: "📑",
+    body: "หน้าปก → หน้ารองปก → หน้าปกใน → คำนำ → สารบัญ → เนื้อเรื่อง → บรรณานุกรม → ภาคผนวก → รองปกหลัง → หน้าปกหลัง",
+    fact: "ลำดับนี้เป็นไปตามเอกสารประกอบการเรียนที่ได้รับ ควรตรวจสอบรายละเอียดตามที่ครูกำหนด",
+    question: "หลังหน้าสารบัญควรเป็นส่วนใด?",
+    options: ["หน้าปกหลัง", "เนื้อเรื่อง", "รองปกหลัง"],
+    answer: 1, explain: "หลังสารบัญจึงเป็นเนื้อเรื่องตามลำดับรูปเล่ม"
+  },
+  {
+    title: "เขียนคำนำ", icon: "✍️",
+    body: "คำนำแนะนำรายงานก่อนเข้าสู่เนื้อหา กล่าวถึงความสำคัญของเรื่อง เรื่องที่จัดทำ จุดประสงค์และประโยชน์ อาจขอบคุณผู้เกี่ยวข้องและขอรับข้อเสนอแนะ",
+    fact: "คำนำเป็นการกล่าวนำ ไม่ใช่การนำเนื้อหาทั้งหมดหรือข้อสรุปมาเขียนซ้ำ",
+    question: "สิ่งใดไม่ควรทำในคำนำ?",
+    options: ["บอกจุดประสงค์ของรายงาน", "เกริ่นความสำคัญของเรื่อง", "เขียนสรุปเนื้อหาทั้งหมดซ้ำ"],
+    answer: 2, explain: "คำนำใช้แนะนำรายงาน ไม่ใช่นำเนื้อหาหรือข้อสรุปทั้งหมดมาเขียนซ้ำ"
+  },
+  {
+    title: "รู้จักบรรณานุกรม", icon: "🔎",
+    body: "บรรณานุกรมคือรายการแหล่งข้อมูลที่นำมาใช้ประกอบการศึกษาค้นคว้าหรืออ้างอิง ช่วยให้ผู้อ่านตรวจสอบข้อมูล ค้นคว้าเพิ่มเติม และเห็นที่มาของแนวคิด",
+    fact: "การอ้างอิงระบุที่มาภายในเนื้อหา ส่วนบรรณานุกรมรวบรวมรายละเอียดแหล่งข้อมูลไว้ท้ายรายงาน",
+    question: "บรรณานุกรมมีประโยชน์อย่างไร?",
+    options: ["ช่วยให้ตรวจสอบแหล่งข้อมูลและค้นคว้าเพิ่มเติม", "ใช้แทนเนื้อหารายงานทั้งหมด", "ทำให้ไม่ต้องอ่านแหล่งข้อมูล"],
+    answer: 0, explain: "บรรณานุกรมแสดงแหล่งที่มาและช่วยให้ผู้อ่านตรวจสอบหรือศึกษาต่อ"
+  },
+  {
+    title: "จำคำย่อให้แม่น", icon: "🔤",
+    body: "ม.ป.ป. = ไม่ปรากฏปีที่พิมพ์ • ม.ป.ท. = ไม่ปรากฏสถานที่พิมพ์ • ม.ป.พ. = ไม่ปรากฏสำนักพิมพ์ • บ.ก. = บรรณาธิการ",
+    fact: "ใช้คำย่อเมื่อข้อมูลนั้นไม่ปรากฏจริง ไม่ควรใช้แทนข้อมูลที่ยังไม่ได้ตรวจสอบหรือค้นหา",
+    question: "ม.ป.ท. หมายถึงอะไร?",
+    options: ["ไม่ปรากฏปีที่พิมพ์", "ไม่ปรากฏสถานที่พิมพ์", "ไม่ปรากฏสำนักพิมพ์"],
+    answer: 1, explain: "ม.ป.ท. ย่อจากไม่ปรากฏสถานที่พิมพ์"
+  },
+  {
+    title: "เลือกแบบบรรณานุกรม", icon: "📝",
+    body: "เลือกรูปแบบให้ตรงกับแหล่งข้อมูล ตามตัวอย่างในเอกสารประกอบการเรียน:\n• หนังสือทั่วไป: ผู้แต่ง. (ปีพิมพ์). ชื่อเรื่อง (พิมพ์ครั้งที่). สถานที่พิมพ์: สำนักพิมพ์.\n• ไม่มีชื่อผู้แต่ง: ขึ้นต้นด้วยชื่อเรื่อง\n• หนังสือแปล: ระบุผู้แต่งต้นฉบับ ชื่อเรื่องฉบับแปล [ชื่อต้นฉบับ] และผู้แปล\n• หนังสือ/เอกสารออนไลน์: ระบุรายละเอียดหนังสือและ URL\n• บทความวารสาร: ชื่อผู้แต่ง. (ปีพิมพ์). ชื่อบทความ. ชื่อวารสาร, ปีที่(ฉบับที่), เลขหน้า.\n• วารสารที่มี DOI: เพิ่ม doi: ตามด้วยรหัส DOI\n• เว็บไซต์: ผู้แต่ง. (ปีพิมพ์). ชื่อบทความ. สืบค้น วัน/เดือน/ปี, จาก URL",
+    fact: "ตัวอย่างหนังสือทั่วไป: ผู้แต่ง. (ปีพิมพ์). ชื่อเรื่อง (พิมพ์ครั้งที่ ๒). สถานที่พิมพ์: สำนักพิมพ์. • ตัวอย่างเว็บไซต์ต้องใส่วันสืบค้นและ URL",
+    question: "ข้อมูลใดควรเพิ่มเมื่อเขียนบรรณานุกรมหนังสือแปล?",
+    options: ["ชื่อผู้แปลและชื่อต้นฉบับ", "จำนวนบทในหนังสือ", "ชื่อผู้จำหน่ายหนังสือ"],
+    answer: 0, explain: "หนังสือแปลต้องระบุชื่อเรื่องต้นฉบับและชื่อผู้แปล"
+  },
+  {
+    title: "ตรวจทานแหล่งข้อมูล", icon: "✅",
+    body: "รวบรวมเฉพาะแหล่งที่ใช้จริง ตรวจชื่อผู้แต่ง ชื่อเรื่อง ปีและรายละเอียดให้ถูกต้อง จัดเรียงตามลำดับอักษร และตรวจ URL/DOI ให้ตรงกับแหล่งจริง",
+    fact: "DOI เป็นรหัสระบุเอกสารดิจิทัล ส่วน 12(3), 133–160 หมายถึงปีที่/เล่มที่ 12 ฉบับที่ 3 หน้า 133 ถึง 160",
+    question: "ข้อใดเป็นแนวปฏิบัติที่ถูกต้องในการทำบรรณานุกรม?",
+    options: ["เดารายละเอียดที่ขาดหายให้รายการดูครบ", "ใช้เฉพาะแหล่งที่ใช้จริงและตรวจรายละเอียดก่อน", "ใส่เว็บไซต์ใดก็ได้แทน URL"],
+    answer: 1, explain: "ห้ามแต่งรายละเอียดขึ้นเอง ควรตรวจสอบข้อมูลกับแหล่งจริง"
+  }
+];
+
+function freshState() {
+  const fresh = JSON.parse(JSON.stringify(STARTING_STATE));
+  const now = Date.now();
+  fresh.dayStartedAt = now;
+  fresh.ledger = {
+    income: fresh.coins,
+    expense: 0,
+    entries: [{ at: now, type: "income", amount: fresh.coins, description: "ทุนเริ่มต้นจากชุมชน" }]
+  };
+  return fresh;
+}
+
+function normalizeLedger(ledger, carriedCoins) {
+  if (!ledger || typeof ledger !== "object") {
+    const amount = Math.max(0, Number(carriedCoins) || 0);
+    const now = Date.now();
+    return {
+      income: amount,
+      expense: 0,
+      entries: amount ? [{ at: now, type: "income", amount, description: "ยอดยกมาจากฟาร์มเดิม" }] : []
+    };
+  }
+  const entries = Array.isArray(ledger.entries) ? ledger.entries
+    .filter(entry => entry && ["income", "expense"].includes(entry.type) && Number.isFinite(entry.amount) && entry.amount > 0 && Number.isFinite(entry.at))
+    .slice(0, 100)
+    .map(entry => ({
+      at: entry.at,
+      type: entry.type,
+      amount: entry.amount,
+      description: String(entry.description || "รายการฟาร์ม").slice(0, 120)
+    })) : [];
+  const income = Number.isFinite(ledger.income) && ledger.income >= 0
+    ? ledger.income
+    : entries.filter(entry => entry.type === "income").reduce((total, entry) => total + entry.amount, 0);
+  const expense = Number.isFinite(ledger.expense) && ledger.expense >= 0
+    ? ledger.expense
+    : entries.filter(entry => entry.type === "expense").reduce((total, entry) => total + entry.amount, 0);
+  return { income, expense, entries };
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return freshState();
+    const parsed = JSON.parse(saved);
+    const base = freshState();
+    if (!parsed || typeof parsed !== "object") return base;
+    const now = Date.now();
+    const plots = Array.isArray(parsed.plots) && [12, 16].includes(parsed.plots.length) ? parsed.plots : base.plots;
+    return {
+      ...base,
+      ...parsed,
+      dayStartedAt: Number.isFinite(parsed.dayStartedAt) ? parsed.dayStartedAt : now,
+      stock: { ...base.stock, ...(parsed.stock || {}) },
+      seeds: { ...base.seeds, ...(parsed.seeds || {}) },
+      animals: Object.fromEntries(Object.entries(base.animals).map(([id, defaults]) => [
+        id, normalizeAnimal(parsed.animals && parsed.animals[id], defaults, now, SPECIES[id].productMs)
+      ])),
+      plots: plots.map(plot => normalizePlot(plot, now)),
+      completedLessons: Array.isArray(parsed.completedLessons) ? [...new Set(parsed.completedLessons.filter(index => Number.isInteger(index) && index >= 0 && index < LESSONS.length))] : [],
+      upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
+      stats: { ...base.stats, ...(parsed.stats || {}) },
+      collections: Array.isArray(parsed.collections) ? [...new Set(parsed.collections.filter(id => COLLECTIONS.some(collection => collection.id === id)))] : [],
+      stallListings: Array.isArray(parsed.stallListings) ? parsed.stallListings.filter(listing => listing && PRODUCTS[listing.product] && Number.isFinite(listing.readyAt)) : [],
+      report: parsed.report && typeof parsed.report === "object" ? parsed.report : {},
+      ledger: normalizeLedger(parsed.ledger, parsed.coins)
+    };
+  } catch (error) {
+    console.error("Could not load farm save:", error);
+    return freshState();
+  }
+}
+
+function normalizeAnimal(animal, defaults, now, productMs) {
+  if (!animal) return { ...defaults };
+  const readyAt = Number.isFinite(animal.readyAt) ? animal.readyAt : animal.readyAt === null ? null : animal.ready ? now - 1 : animal.fed ? now + productMs : null;
+  const adults = Number.isInteger(animal.adults) && animal.adults >= 0 ? animal.adults : defaults.adults;
+  return {
+    ...defaults,
+    ...animal,
+    adults,
+    young: Number.isInteger(animal.young) && animal.young >= 0 ? animal.young : 0,
+    readyAt,
+    readyYield: Number.isInteger(animal.readyYield) && animal.readyYield >= 0 ? animal.readyYield : animal.ready ? adults : defaults.readyYield,
+    breedReadyAt: Number.isFinite(animal.breedReadyAt) ? animal.breedReadyAt : null,
+    youngReadyAt: Number.isFinite(animal.youngReadyAt) ? animal.youngReadyAt : null
+  };
+}
+
+function normalizePlot(plot, now) {
+  if (!plot || !CROPS[plot.kind]) return null;
+  const crop = CROPS[plot.kind];
+  if (Number.isFinite(plot.readyAt) || plot.readyAt === null && Object.hasOwn(plot, "readyAt")) {
+    const startAt = Number.isFinite(plot.startAt) ? plot.startAt : Number.isFinite(plot.readyAt) ? plot.readyAt - crop.growMs : null;
+    return { kind: plot.kind, startAt, readyAt: plot.readyAt };
+  }
+  const progress = crop.legacyDays ? Math.min(1, Math.max(0, (Number(plot.stage) || 0) / crop.legacyDays)) : 0;
+  const startAt = plot.watered || progress > 0 ? now - progress * crop.growMs : null;
+  return { kind: plot.kind, startAt, readyAt: startAt === null ? null : startAt + crop.growMs };
+}
+
+let state = loadState();
+let activeLesson = null;
+let toastTimer = null;
+let reportSourceDrafts = [];
+const $ = selector => document.querySelector(selector);
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (error) {
+    console.error("Could not save farm:", error);
+    showToast("บันทึกเกมไม่สำเร็จ ลองตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์");
+  }
+}
+
+function changeCoins(type, amount, description) {
+  if (!["income", "expense"].includes(type) || !Number.isFinite(amount) || amount <= 0) {
+    throw new TypeError("Invalid farm ledger transaction");
+  }
+  const ledgerKey = type === "income" ? "income" : "expense";
+  state.coins += type === "income" ? amount : -amount;
+  state.ledger[ledgerKey] += amount;
+  state.ledger.entries.unshift({ at: Date.now(), type, amount, description });
+  state.ledger.entries = state.ledger.entries.slice(0, 100);
+}
+
+function showMessage(text, isError = false) {
+  const message = $("#game-message");
+  message.textContent = text;
+  message.classList.toggle("error", isError);
+}
+
+function showToast(text) {
+  const toast = $("#toast");
+  toast.textContent = text;
+  toast.classList.add("visible");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2500);
+}
+
+function renderPlots() {
+  const grid = $("#plot-grid");
+  grid.innerHTML = "";
+  state.plots.forEach((plot, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    const ready = Boolean(plot && plot.readyAt !== null && plot.readyAt <= Date.now());
+    button.className = `plot${plot ? "" : " empty"}${ready ? " ready" : ""}`;
+    button.dataset.plot = String(index);
+    button.setAttribute("aria-label", plot ? `${CROPS[plot.kind].name} ${ready ? "สุกแล้ว" : plot.readyAt ? `เหลือ ${formatRemaining(plot.readyAt - Date.now())}` : "รดน้ำเพื่อเริ่ม"}` : `แปลงว่าง ${index + 1}`);
+    if (!plot) {
+      button.innerHTML = '<span class="crop-icon">🟫</span><span class="plot-caption">แปลงว่าง</span>';
+    } else {
+      const crop = CROPS[plot.kind];
+      const duration = Number.isFinite(plot.startAt) ? Math.max(1, plot.readyAt - plot.startAt) : crop.growMs;
+      const progress = plot.readyAt === null ? 0 : Math.min(1, Math.max(0, 1 - (plot.readyAt - Date.now()) / duration));
+      const emoji = ready ? crop.emoji : progress > 0.5 ? "🌿" : "🌱";
+      const caption = ready ? "พร้อมเก็บ!" : plot.readyAt === null ? "รดน้ำเพื่อเริ่ม" : `เหลือ ${formatRemaining(plot.readyAt - Date.now())}`;
+      const width = `${Math.round(progress * 100)}%`;
+      button.innerHTML = `${plot.readyAt !== null ? '<span class="water-mark">💧</span>' : ""}<span class="crop-icon">${emoji}</span><span class="plot-caption">${caption}</span><span class="crop-progress"><i style="width:${width}"></i></span>`;
+    }
+    grid.append(button);
+  });
+}
+
+function formatRemaining(milliseconds) {
+  const seconds = Math.max(0, Math.ceil(milliseconds / 1000));
+  return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+function updatePlotTimers() {
+  const now = Date.now();
+  state.plots.forEach((plot, index) => {
+    if (!plot) return;
+    const button = $(`[data-plot="${index}"]`);
+    const ready = plot.readyAt !== null && plot.readyAt <= now;
+    button.classList.toggle("ready", ready);
+    button.setAttribute("aria-label", `${CROPS[plot.kind].name} ${ready ? "สุกแล้ว" : plot.readyAt === null ? "รดน้ำเพื่อเริ่ม" : `เหลือ ${formatRemaining(plot.readyAt - now)}`}`);
+    button.querySelector(".plot-caption").textContent = ready ? "พร้อมเก็บ!" : plot.readyAt === null ? "รดน้ำเพื่อเริ่ม" : `เหลือ ${formatRemaining(plot.readyAt - now)}`;
+    const duration = Number.isFinite(plot.startAt) ? Math.max(1, plot.readyAt - plot.startAt) : CROPS[plot.kind].growMs;
+    const progress = plot.readyAt === null ? 0 : Math.min(1, Math.max(0, 1 - (plot.readyAt - now) / duration));
+    button.querySelector(".crop-progress i").style.width = `${Math.round(progress * 100)}%`;
+    if (ready) button.querySelector(".crop-icon").textContent = CROPS[plot.kind].emoji;
+    else button.querySelector(".crop-icon").textContent = progress > 0.5 ? "🌿" : "🌱";
+  });
+}
+
+function renderUpgrades() {
+  const grid = $("#upgrade-grid");
+  grid.innerHTML = "";
+  for (const [id, upgrade] of Object.entries(UPGRADES)) {
+    const owned = state.upgrades[id];
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `upgrade-card${owned ? " owned" : ""}`;
+    button.dataset.upgrade = id;
+    button.disabled = owned;
+    button.innerHTML = `<span class="upgrade-icon">${upgrade.emoji}</span><span class="upgrade-copy"><strong>${upgrade.name}</strong><small>${owned ? upgrade.description : upgrade.description}</small></span><span class="upgrade-price">${owned ? "ติดตั้งแล้ว ✓" : `🪙 ${upgrade.cost}`}</span>`;
+    grid.append(button);
+  }
+}
+
+function renderCollections() {
+  const grid = $("#collection-grid");
+  grid.innerHTML = "";
+  for (const item of COLLECTIONS) {
+    const unlocked = state.collections.includes(item.id);
+    const card = document.createElement("div");
+    card.className = `collection-card${unlocked ? " unlocked" : ""}`;
+    card.innerHTML = `<span class="collection-icon">${unlocked ? item.emoji : "🔒"}</span><strong>${unlocked ? item.name : "ของสะสมปริศนา"}</strong><small>${unlocked ? item.name : item.hint}</small>`;
+    grid.append(card);
+  }
+  $("#collection-count").textContent = `${state.collections.length}/${COLLECTIONS.length}`;
+}
+
+function renderStall() {
+  const content = $("#stall-content");
+  if (!state.upgrades.stall) {
+    content.innerHTML = `<p class="stall-intro">สร้างแผงขายก่อน แล้ววางผลผลิตรอให้ลูกค้ามาซื้อ ได้ราคาดีกว่าขายด่วนที่ตลาด</p><button class="secondary-button" data-stall-build type="button">🧺 สร้างแผงขาย • 25 เหรียญ</button>`;
+    return;
+  }
+  const listings = state.stallListings.length
+    ? state.stallListings.map((listing, index) => `<div class="stall-listing"><span>${PRODUCTS[listing.product].emoji} ${PRODUCTS[listing.product].name}</span><strong class="stall-countdown" data-listing="${index}">${formatRemaining(listing.readyAt - Date.now())}</strong></div>`).join("")
+    : '<p class="stall-empty">แผงว่างอยู่ เลือกผลผลิตมาวางขายได้เลย</p>';
+  const hasSpace = state.stallListings.length < 3;
+  const saleButtons = Object.entries(PRODUCTS).map(([id, product]) => `<button class="stall-sell-button" data-stall-product="${id}" type="button" ${!hasSpace || state.stock[id] < 1 ? "disabled" : ""}>${product.emoji} ${product.name} (${state.stock[id]})</button>`).join("");
+  content.innerHTML = `<p class="stall-intro">ลูกค้าจะมารับของใน 30 วินาที • ขายได้ 150% ของราคาตลาด • ช่องวางของ ${state.stallListings.length}/3</p><div class="stall-listings">${listings}</div><div class="stall-sale-options">${saleButtons}</div>`;
+}
+
+function updateStallTimers() {
+  state.stallListings.forEach((listing, index) => {
+    const timer = $(`[data-listing="${index}"]`);
+    if (timer) timer.textContent = `ขายใน ${formatRemaining(listing.readyAt - Date.now())}`;
+  });
+}
+
+function sellFromStall(product) {
+  if (!state.upgrades.stall) return showMessage("สร้างแผงขายก่อนนะ", true);
+  if (state.stallListings.length >= 3) return showMessage("แผงขายเต็มแล้ว รอให้ลูกค้ามารับของก่อน", true);
+  if (!PRODUCTS[product] || state.stock[product] < 1) return showMessage("ไม่มีผลผลิตชิ้นนี้ในคลัง", true);
+  state.stock[product] -= 1;
+  state.stallListings.push({ product, readyAt: Date.now() + 30_000 });
+  showMessage(`วาง${PRODUCTS[product].name}บนแผงแล้ว ลูกค้าจะมารับใน 30 วินาที`);
+  saveState();
+  render();
+}
+
+function processStallSales() {
+  const now = Date.now();
+  const sold = state.stallListings.filter(listing => listing.readyAt <= now);
+  if (!sold.length) return;
+  state.stallListings = state.stallListings.filter(listing => listing.readyAt > now);
+  for (const listing of sold) {
+    const earnings = Math.round(PRODUCTS[listing.product].price * 1.5);
+    changeCoins("income", earnings, `ขาย${PRODUCTS[listing.product].name}ที่แผง`);
+    state.stats.stallSales += 1;
+    checkCollections();
+    showToast(`ขาย ${PRODUCTS[listing.product].name} ที่แผงได้ ${earnings} เหรียญ!`);
+  }
+  saveState();
+  render();
+}
+
+function renderAnimals() {
+  const grid = $("#animal-grid");
+  grid.innerHTML = "";
+  for (const [id, species] of Object.entries(SPECIES)) {
+    const card = document.createElement("article");
+    card.className = `animal-card animal-${id}`;
+    card.innerHTML = `<span class="animal-emoji" aria-hidden="true">${species.emoji}</span>
+      <div class="animal-info"><strong>${species.name}</strong><small class="animal-count"></small><small class="animal-state"></small></div>
+      <div class="animal-actions">
+        <button class="animal-action" data-care-animal="${id}" type="button"></button>
+        <button class="animal-action baby-action hidden" data-raise-animal="${id}" type="button"></button>
+        <button class="animal-action breed-action" data-breed-animal="${id}" type="button"></button>
+      </div>`;
+    grid.append(card);
+  }
+  updateAnimals();
+}
+
+function checkCollections() {
+  for (const item of COLLECTIONS) {
+    if (!state.collections.includes(item.id) && item.test(state)) {
+      state.collections.push(item.id);
+      changeCoins("income", 5, `รางวัลของสะสม: ${item.name}`);
+      showToast(`ปลดล็อกของสะสม: ${item.name} ${item.emoji} +5 เหรียญ`);
+    }
+  }
+}
+
+function updateAnimals() {
+  for (const [id, species] of Object.entries(SPECIES)) {
+    const data = state.animals[id];
+    const card = $(`.animal-${id}`);
+    const remaining = data.readyAt === null ? null : data.readyAt - Date.now();
+    const ready = remaining !== null && remaining <= 0;
+    const breedRemaining = data.breedReadyAt === null ? null : data.breedReadyAt - Date.now();
+    const babyRemaining = data.youngReadyAt === null ? null : data.youngReadyAt - Date.now();
+    const countLabel = card.querySelector(".animal-count");
+    const stateLabel = card.querySelector(".animal-state");
+    const careButton = card.querySelector("[data-care-animal]");
+    const babyButton = card.querySelector("[data-raise-animal]");
+    const breedButton = card.querySelector("[data-breed-animal]");
+    countLabel.textContent = `${data.adults} ตัวโต${data.young ? ` • 🐣 ลูก ${data.young}` : ""}`;
+    if (ready) stateLabel.textContent = `${data.readyYield} ${PRODUCTS[species.product].name} พร้อมเก็บ!`;
+    else if (remaining !== null) stateLabel.textContent = `ผลิต ${PRODUCTS[species.product].name} • ${formatRemaining(remaining)}`;
+    else if (breedRemaining !== null) stateLabel.textContent = `ลูกจะเกิดใน ${formatRemaining(breedRemaining)}`;
+    else if (babyRemaining !== null) stateLabel.textContent = `ลูกกำลังโต • ${formatRemaining(babyRemaining)}`;
+    else if (data.young) stateLabel.textContent = "ลูกสัตว์รออาหาร";
+    else stateLabel.textContent = data.adults ? "พร้อมดูแล" : "ซื้อได้ที่ตลาด";
+    careButton.disabled = data.adults < 1 || remaining !== null && remaining > 0;
+    careButton.textContent = ready ? `เก็บ ${PRODUCTS[species.product].name}` : remaining !== null ? `กำลังผลิต ${formatRemaining(remaining)}` : data.adults ? `ให้อาหาร (${data.adults}🌾)` : "ไม่มีสัตว์";
+    babyButton.classList.toggle("hidden", data.young < 1);
+    babyButton.disabled = data.young < 1 || babyRemaining !== null;
+    babyButton.textContent = babyRemaining !== null ? `ลูกโต ${formatRemaining(babyRemaining)}` : "ป้อนลูก • 1🌾";
+    breedButton.disabled = data.adults < 2 || breedRemaining !== null || data.young > 0;
+    breedButton.textContent = breedRemaining !== null ? `กำลังมีลูก ${formatRemaining(breedRemaining)}` : data.young ? "เลี้ยงลูกก่อน" : data.adults < 2 ? "ต้องมีคู่" : "ผสมพันธุ์ • 1🌾";
+    card.setAttribute("aria-label", `${species.name} ${data.adults} ตัวโต ${data.young} ลูก`);
+    card.classList.toggle("ready", ready);
+  }
+}
+
+function processAnimalTimers() {
+  const now = Date.now();
+  let changed = false;
+  for (const [id, data] of Object.entries(state.animals)) {
+    const species = SPECIES[id];
+    if (data.breedReadyAt !== null && data.breedReadyAt <= now) {
+      data.breedReadyAt = null;
+      data.young += 1;
+      showToast(`${species.name}ออกลูกแล้ว! ให้อาหารลูกเพื่อเลี้ยงให้โต 🐣`);
+      changed = true;
+    }
+    if (data.youngReadyAt !== null && data.youngReadyAt <= now) {
+      data.youngReadyAt = null;
+      data.young -= 1;
+      data.adults += 1;
+      showToast(`${species.name}โตเต็มวัยแล้ว! ตอนนี้มี ${data.adults} ตัว 🐾`);
+      changed = true;
+    }
+  }
+  if (changed) {
+    saveState();
+    render();
+  }
+}
+
+function updateFarmClock() {
+  const elapsedDays = Math.floor((Date.now() - state.dayStartedAt) / DAY_LENGTH_MS);
+  if (elapsedDays < 1) return;
+  state.day += elapsedDays;
+  state.dayStartedAt += elapsedDays * DAY_LENGTH_MS;
+  $("#day-stat").textContent = `วันที่ ${state.day}`;
+  $("#banner-day").textContent = String(state.day);
+  saveState();
+}
+
+function currentOrder() {
+  return ORDERS[state.orderIndex % ORDERS.length];
+}
+
+function renderOrder() {
+  const order = currentOrder();
+  const list = $("#order-list");
+  list.innerHTML = "";
+  Object.entries(order.items).forEach(([product, amount]) => {
+    const item = document.createElement("div");
+    const done = state.stock[product] >= amount;
+    item.className = `order-item${done ? " fulfilled" : ""}`;
+    item.innerHTML = `<span>${PRODUCTS[product].emoji} ${PRODUCTS[product].name}</span><small>${Math.min(state.stock[product], amount)} / ${amount}</small>`;
+    list.append(item);
+  });
+  $("#deliver-order").disabled = !Object.entries(order.items).every(([product, amount]) => state.stock[product] >= amount);
+  $("#deliver-order").innerHTML = `ส่งตะกร้าสินค้า <span>+${order.reward} 🪙</span>`;
+}
+
+function renderLessons() {
+  const grid = $("#lesson-grid");
+  grid.innerHTML = "";
+  LESSONS.forEach((lesson, index) => {
+    const complete = state.completedLessons.includes(index);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `lesson-card${complete ? " completed" : ""}`;
+    button.dataset.lesson = String(index);
+    button.innerHTML = `<span class="lesson-number">บทที่ ${String(index + 1).padStart(2, "0")}</span><span class="lesson-icon">${lesson.icon}</span><strong>${lesson.title}</strong><span class="lesson-status">${complete ? "✓ เรียนแล้ว" : "อ่าน + ทำแบบทบทวน"}</span>`;
+    grid.append(button);
+  });
+}
+
+function renderLedger() {
+  const ledger = state.ledger;
+  const summary = [
+    { label: "รายรับรวม", value: ledger.income, className: "income" },
+    { label: "รายจ่ายรวม", value: ledger.expense, className: "expense" },
+    { label: "เงินคงเหลือ", value: state.coins, className: "balance" }
+  ];
+  $("#ledger-summary").innerHTML = summary.map(item => `
+    <div class="ledger-total ${item.className}">
+      <span>${item.label}</span><strong>🪙 ${item.value.toLocaleString("th-TH")}</strong>
+    </div>`).join("");
+  const recent = ledger.entries.slice(0, 20);
+  $("#ledger-list").innerHTML = recent.length ? recent.map(entry => {
+    const income = entry.type === "income";
+    const date = new Date(entry.at).toLocaleString("th-TH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    return `<li class="ledger-row ${income ? "income" : "expense"}">
+      <time>${date}</time><span class="ledger-type">${income ? "รายรับ" : "รายจ่าย"}</span>
+      <span class="ledger-description">${escapeHtml(entry.description)}</span>
+      <strong>${income ? "+" : "−"}${entry.amount.toLocaleString("th-TH")} 🪙</strong>
+    </li>`;
+  }).join("") : '<li class="ledger-empty">ยังไม่มีรายการซื้อขาย</li>';
+}
+
+function render() {
+  $("#day-stat").textContent = `วันที่ ${state.day}`;
+  $("#banner-day").textContent = String(state.day);
+  $("#coin-stat").textContent = String(state.coins);
+  $("#lesson-stat").textContent = `${state.completedLessons.length}/${LESSONS.length}`;
+  $("#star-stat").textContent = String(state.stars);
+  for (const crop of Object.keys(CROPS)) {
+    const seedCount = $(`#${crop}-seeds`);
+    if (seedCount) seedCount.textContent = `เมล็ด ${state.seeds[crop] || 0}`;
+  }
+  for (const product of Object.keys(PRODUCTS)) {
+    const stock = $(`#${product}-stock`);
+    if (stock) stock.textContent = String(state.stock[product]);
+  }
+  $("#feed-count").textContent = `🌾 อาหาร ${state.feed}`;
+  for (const animal of Object.keys(SPECIES)) {
+    const animalCount = $(`#${animal}-count`);
+    if (animalCount) animalCount.textContent = `${state.animals[animal].adults} ตัว`;
+  }
+  document.querySelectorAll(".tool-button").forEach(button => button.classList.toggle("active", button.dataset.tool === state.tool));
+  const selectedCrop = state.tool.startsWith("plant-") ? CROPS[state.tool.slice(6)] : null;
+  $("#tool-hint").textContent = selectedCrop ? `แตะแปลงว่างเพื่อปลูก${selectedCrop.name}` : state.tool === "water" ? "แตะแปลงที่ปลูกแล้วเพื่อรดน้ำ" : "แตะแปลงที่สุกแล้วเพื่อเก็บเกี่ยว";
+  renderPlots();
+  renderOrder();
+  renderLessons();
+  renderUpgrades();
+  renderCollections();
+  renderAnimals();
+  renderStall();
+  renderLedger();
+}
+
+function plotAction(index) {
+  const plot = state.plots[index];
+  if (state.tool.startsWith("plant-")) {
+    const kind = state.tool.slice(6);
+    if (plot) return showMessage("แปลงนี้มีพืชอยู่แล้ว เลือกแปลงว่างนะ", true);
+    if (state.seeds[kind] < 1) return showMessage(`เมล็ด${CROPS[kind].name}หมดแล้ว แวะซื้อที่ตลาดได้เลย`, true);
+    state.seeds[kind] -= 1;
+    const startAt = state.upgrades.sprinkler ? Date.now() : null;
+    const duration = CROPS[kind].growMs * (state.upgrades.greenhouse ? 0.75 : 1);
+    state.plots[index] = { kind, startAt, readyAt: startAt === null ? null : startAt + duration };
+    showMessage(state.upgrades.sprinkler ? `ปลูก${CROPS[kind].name}แล้ว สปริงเกลอร์เริ่มรดน้ำอัตโนมัติ!` : `ปลูก${CROPS[kind].name}แล้ว รดน้ำเพื่อเริ่มจับเวลาเก็บเกี่ยว`);
+  } else if (state.tool === "water") {
+    if (!plot) return showMessage("แปลงนี้ยังว่างอยู่ เลือกปลูกผักก่อนนะ", true);
+    if (plot.readyAt !== null) return showMessage(plot.readyAt <= Date.now() ? "ผักสุกแล้ว เลือกเครื่องมือเก็บเกี่ยวได้เลย" : `รดน้ำแล้ว เหลือ ${formatRemaining(plot.readyAt - Date.now())} 🌱`);
+    const duration = CROPS[plot.kind].growMs * (state.upgrades.greenhouse ? 0.75 : 1);
+    plot.startAt = Date.now();
+    plot.readyAt = plot.startAt + duration;
+    showMessage(`รดน้ำ${CROPS[plot.kind].name}แล้ว! เริ่มจับเวลา ${formatRemaining(duration)} ⏱️`);
+  } else if (state.tool === "harvest") {
+    if (!plot) return showMessage("แปลงนี้ยังไม่มีผักให้เก็บ", true);
+    if (plot.readyAt === null || plot.readyAt > Date.now()) return showMessage("ผักยังโตไม่เต็มที่ รอเวลานับถอยหลังให้หมดก่อนนะ", true);
+    state.stock[plot.kind] += 1;
+    state.plots[index] = null;
+    state.stats.harvests += 1;
+    checkCollections();
+    showMessage(`เก็บ${CROPS[plot.kind].name}เข้าตะกร้าแล้ว! นำไปส่งหรือขายได้เลย`);
+  }
+  saveState();
+  render();
+}
+
+function careForAnimal(animal) {
+  const data = state.animals[animal];
+  const species = SPECIES[animal];
+  const product = species.product;
+  const name = species.name;
+  const remaining = data.readyAt === null ? null : data.readyAt - Date.now();
+  if (remaining !== null && remaining <= 0) {
+    const yieldCount = data.readyYield;
+    data.readyAt = null;
+    state.stock[product] += yieldCount;
+    const statKey = product === "egg" ? "eggs" : product;
+    state.stats[statKey] = (state.stats[statKey] || 0) + yieldCount;
+    data.readyYield = 0;
+    checkCollections();
+    showMessage(`${name}ให้${PRODUCTS[product].name} ${yieldCount} ชิ้นแล้ว เก็บเข้าคลังเรียบร้อย!`);
+  } else if (remaining !== null) {
+    showMessage(`${name}กำลังผลิตอยู่ อีก ${formatRemaining(remaining)} จะเก็บได้`, true);
+  } else if (state.feed < data.adults) {
+    showMessage("อาหารสัตว์หมดแล้ว ซื้ออาหารเพิ่มที่ตลาดได้นะ", true);
+  } else {
+    state.feed -= data.adults;
+    data.readyYield = data.adults;
+    data.readyAt = Date.now() + species.productMs;
+    showMessage(`ให้อาหาร${name} ${data.adults} ตัวแล้ว 🐾 รอ ${formatRemaining(species.productMs)} เพื่อเก็บ${PRODUCTS[product].name}`);
+  }
+  saveState();
+  render();
+}
+
+function raiseYoung(animal) {
+  const data = state.animals[animal];
+  if (!data.young || data.youngReadyAt !== null) return;
+  if (state.feed < 1) return showMessage("อาหารสัตว์หมดแล้ว ซื้ออาหารเพิ่มที่ตลาดได้นะ", true);
+  state.feed -= 1;
+  data.youngReadyAt = Date.now() + 60_000;
+  showMessage(`ป้อนอาหารลูก${SPECIES[animal].name}แล้ว รอ 1 นาทีให้โตเต็มวัย 🐣`);
+  saveState();
+  render();
+}
+
+function buyAnimal(id) {
+  const species = SPECIES[id];
+  if (!species) return;
+  if (state.coins < species.cost) return showMessage(`เหรียญยังไม่พอซื้อ${species.name} ต้องมี ${species.cost} เหรียญ`, true);
+  changeCoins("expense", species.cost, `ซื้อ${species.name}`);
+  state.animals[id].adults += 1;
+  showMessage(`ซื้อ${species.name}เข้าฟาร์มแล้ว! ซื้ออีกตัวเพื่อให้มีคู่ผสมพันธุ์ได้`);
+  saveState();
+  render();
+}
+
+function breedAnimal(id) {
+  const data = state.animals[id];
+  const species = SPECIES[id];
+  if (data.adults < 2) return showMessage(`ต้องมี${species.name}โตเต็มวัย 2 ตัวก่อนถึงจะผสมพันธุ์ได้`, true);
+  if (data.breedReadyAt !== null || data.young > 0) return showMessage("เลี้ยงลูกตัวปัจจุบันให้โตก่อน แล้วค่อยผสมพันธุ์รอบใหม่", true);
+  if (state.feed < 1) return showMessage("ต้องมีอาหารสัตว์ 1 กระสอบสำหรับคู่พ่อแม่พันธุ์", true);
+  state.feed -= 1;
+  data.breedReadyAt = Date.now() + 120_000;
+  showMessage(`คู่${species.name}เริ่มผสมพันธุ์แล้ว รอ 2 นาทีจะได้ลูกสัตว์ 🐣`);
+  saveState();
+  render();
+}
+
+function buyItem(item) {
+  const items = {
+    carrotSeed: { cost: 5, action: () => { state.seeds.carrot += 2; }, name: "เมล็ดแครอท 2 เมล็ด" },
+    tomatoSeed: { cost: 7, action: () => { state.seeds.tomato += 2; }, name: "เมล็ดมะเขือเทศ 2 เมล็ด" },
+    lettuceSeed: { cost: 5, action: () => { state.seeds.lettuce += 2; }, name: "เมล็ดผักกาด 2 เมล็ด" },
+    cornSeed: { cost: 6, action: () => { state.seeds.corn += 2; }, name: "เมล็ดข้าวโพด 2 เมล็ด" },
+    strawberrySeed: { cost: 7, action: () => { state.seeds.strawberry += 2; }, name: "เมล็ดสตรอว์เบอร์รี 2 เมล็ด" },
+    pumpkinSeed: { cost: 8, action: () => { state.seeds.pumpkin += 2; }, name: "เมล็ดฟักทอง 2 เมล็ด" },
+    feed: { cost: 6, action: () => { state.feed += 2; }, name: "อาหารสัตว์ 2 กระสอบ" }
+  };
+  const selected = items[item];
+  if (!selected) return;
+  if (state.coins < selected.cost) return showMessage("เหรียญยังไม่พอ ลองขายผลผลิตหรือส่งตะกร้าก่อนนะ", true);
+  changeCoins("expense", selected.cost, `ซื้อ${selected.name}`);
+  selected.action();
+  showMessage(`ซื้อ${selected.name}แล้ว เหลือเหรียญ ${state.coins} 🪙`);
+  saveState();
+  render();
+}
+
+function buyUpgrade(id) {
+  const upgrade = UPGRADES[id];
+  if (!upgrade || state.upgrades[id]) return;
+  if (state.coins < upgrade.cost) return showMessage(`เหรียญยังไม่พอสำหรับ${upgrade.name} ต้องมี ${upgrade.cost} เหรียญ`, true);
+  changeCoins("expense", upgrade.cost, `อัปเกรด${upgrade.name}`);
+  state.upgrades[id] = true;
+  if (id === "land") state.plots.push(...Array.from({ length: 4 }, () => null));
+  checkCollections();
+  showMessage(`ติดตั้ง${upgrade.name}แล้ว! ${upgrade.description}`);
+  saveState();
+  render();
+}
+
+function buyStall() {
+  buyUpgrade("stall");
+}
+
+function sellProduct(product) {
+  if (!PRODUCTS[product]) return;
+  if (state.stock[product] < 1) return showMessage(`ยังไม่มี${PRODUCTS[product].name}ในคลัง`, true);
+  state.stock[product] -= 1;
+  changeCoins("income", PRODUCTS[product].price, `ขาย${PRODUCTS[product].name}ที่ตลาด`);
+  showMessage(`ขาย${PRODUCTS[product].name} 1 ชิ้น ได้ ${PRODUCTS[product].price} เหรียญ`);
+  saveState();
+  render();
+}
+
+function deliverOrder() {
+  const order = currentOrder();
+  if (!Object.entries(order.items).every(([product, amount]) => state.stock[product] >= amount)) {
+    return showMessage("ของในตะกร้ายังไม่ครบ ลองปลูกผักและดูแลสัตว์ก่อนนะ", true);
+  }
+  for (const [product, amount] of Object.entries(order.items)) state.stock[product] -= amount;
+  changeCoins("income", order.reward, "รางวัลส่งตะกร้าชุมชน");
+  state.stats.deliveries += 1;
+  state.orderIndex += 1;
+  checkCollections();
+  saveState();
+  render();
+  showToast(`ส่งของสำเร็จ! ได้ ${order.reward} เหรียญ คำสั่งซื้อใหม่มาแล้ว 🎉`);
+}
+
+function openLesson(index) {
+  const lesson = LESSONS[index];
+  if (!lesson) return;
+  activeLesson = index;
+  const done = state.completedLessons.includes(index);
+  $("#lesson-content").innerHTML = `
+    <div class="modal-hero"><p class="eyebrow">สมุดนักค้นคว้า • บทที่ ${index + 1}</p><h2>${lesson.icon} ${lesson.title}</h2></div>
+    <div class="lesson-body">${lesson.body}</div>
+    <div class="lesson-fact">${lesson.fact}</div>
+    <div class="quiz-block"><h3>ทบทวนความรู้ ⭐</h3><p class="lesson-body">${lesson.question}</p>
+      <div class="quiz-options">${lesson.options.map((option, answer) => `<button class="quiz-option" data-answer="${answer}" type="button"><span>◯</span>${option}</button>`).join("")}</div>
+      <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+      ${done ? '<p class="modal-reward">✓ ทำบทนี้สำเร็จแล้ว ดาวความรู้ที่ได้รับจะอยู่กับคุณ</p>' : '<p class="modal-reward">ตอบถูกครั้งแรก รับ 1 ดาวความรู้และ 5 เหรียญ</p>'}
+    </div>`;
+  $("#lesson-dialog").showModal();
+}
+
+function answerLesson(answer) {
+  const lesson = LESSONS[activeLesson];
+  const feedback = $("#quiz-feedback");
+  const buttons = [...document.querySelectorAll(".quiz-option")];
+  const correct = answer === lesson.answer;
+  if (correct) {
+    buttons.forEach(button => { button.disabled = true; });
+    buttons[lesson.answer].classList.add("correct");
+  } else {
+    buttons[answer].disabled = true;
+    buttons[answer].classList.add("wrong");
+  }
+  feedback.textContent = `${correct ? "ถูกต้อง! " : "ยังไม่ใช่นะ ลองอีกคำตอบได้เลย • "}${lesson.explain}`;
+  feedback.classList.toggle("error", !correct);
+  if (correct && !state.completedLessons.includes(activeLesson)) {
+    state.completedLessons.push(activeLesson);
+    state.stars += 1;
+    changeCoins("income", 5, `รางวัลบทเรียน: ${lesson.title}`);
+    checkCollections();
+    saveState();
+    render();
+  }
+}
+
+function renderSourceEditor(index, source = {}) {
+  const type = SOURCE_TYPES[source.type] ? source.type : "book";
+  const options = Object.entries(SOURCE_TYPES).map(([id, details]) => `<option value="${id}"${id === type ? " selected" : ""}>${details.label}</option>`).join("");
+  const fields = SOURCE_TYPES[type].fields.map(([key, label, required]) => {
+    const value = escapeHtml(source[key] || "");
+    const id = `source-${index}-${key}`;
+    return `<label for="${id}">${label}</label><input id="${id}" data-source-field="${key}" maxlength="240" ${required ? "required" : ""} value="${value}" placeholder="${label}">`;
+  }).join("");
+  return `<fieldset class="source-card" data-source-index="${index}">
+    <legend>แหล่งข้อมูลที่ ${index + 1}</legend>
+    <label for="source-type-${index}">ประเภทแหล่งข้อมูล</label>
+    <select id="source-type-${index}" data-source-type>${options}</select>
+    <div class="source-fields">${fields}</div>
+    <button class="text-button remove-source" data-remove-source="${index}" type="button" ${reportSourceDrafts.length <= 2 ? "disabled" : ""}>นำแหล่งนี้ออก</button>
+  </fieldset>`;
+}
+
+function renderSourceEditors() {
+  $("#report-sources").innerHTML = reportSourceDrafts.map((source, index) => renderSourceEditor(index, source)).join("");
+  $("#add-source").disabled = reportSourceDrafts.length >= 5;
+}
+
+function captureSourceEditor(fieldset) {
+  if (!fieldset) return;
+  const index = Number(fieldset.dataset.sourceIndex);
+  const source = reportSourceDrafts[index] || {};
+  source.type = fieldset.querySelector("[data-source-type]").value;
+  fieldset.querySelectorAll("[data-source-field]").forEach(input => {
+    source[input.dataset.sourceField] = input.value;
+  });
+  reportSourceDrafts[index] = source;
+}
+
+function makeDefaultContents() {
+  return ["คำนำ", "สารบัญ", "บทนำ", "เนื้อเรื่อง", "สรุป", "บรรณานุกรม", "ภาคผนวก", "อภิธานศัพท์"]
+    .map(title => `${title} ................................................................ หน้า ........`)
+    .join("\n");
+}
+
+function openWorkshop() {
+  const stored = state.report && Object.keys(state.report).length ? state.report : state.workshop || {};
+  const previous = {
+    ...stored,
+    reportTitle: stored.reportTitle || stored.title || "",
+    objectives: stored.objectives || stored.purpose || ""
+  };
+  reportSourceDrafts = Array.isArray(previous.sources) && previous.sources.length >= 2
+    ? previous.sources.map(source => ({ ...source, type: SOURCE_TYPES[source.type] ? source.type : "book" }))
+    : [
+        { type: "book", title: previous.sourceOne || "" },
+        { type: "website", title: previous.sourceTwo || "" }
+      ];
+  const value = key => escapeHtml(previous[key] || "");
+  const contents = value("contents") || escapeHtml(makeDefaultContents());
+  $("#workshop-content").innerHTML = `
+    <div class="modal-hero"><p class="eyebrow">กิจกรรมฝึกปฏิบัติ • ภาษาไทย ม.1</p><h2>📒 สร้างรายงานฉบับสมบูรณ์</h2></div>
+    <p class="lesson-body report-intro">กรอกข้อมูลทีละส่วน ระบบจะรวมเป็นรายงานให้ครบทั้งปก คำนำ สารบัญ เนื้อหา สรุป บรรณานุกรม ภาคผนวก และอภิธานศัพท์ งานที่ทำจะบันทึกไว้ในฟาร์ม</p>
+    <form class="workshop-form report-form" id="report-form">
+      <section class="report-part">
+        <h3>1. ปกนอกและปกใน</h3>
+        <div class="report-fields">
+          <div class="report-field full"><label for="report-title">ชื่อเรื่องรายงาน</label><input id="report-title" name="reportTitle" maxlength="160" required placeholder="เช่น ผักสวนครัวที่ปลูกได้ในบ้าน" value="${value("reportTitle")}"></div>
+          <div class="report-field"><label for="report-author">ชื่อผู้จัดทำ</label><input id="report-author" name="author" maxlength="100" required value="${value("author")}"></div>
+          <div class="report-field"><label for="report-class">ชั้น / ห้อง</label><input id="report-class" name="className" maxlength="50" required placeholder="เช่น ม.1/2" value="${value("className")}"></div>
+          <div class="report-field"><label for="report-school">โรงเรียน</label><input id="report-school" name="school" maxlength="120" required value="${value("school")}"></div>
+          <div class="report-field"><label for="report-teacher">ครูผู้สอน</label><input id="report-teacher" name="teacher" maxlength="100" required value="${value("teacher")}"></div>
+        </div>
+        <p class="workshop-note">ระบบจัดทำปกนอก หน้ารองปกเปล่า และปกในจากข้อมูลชุดนี้ให้โดยอัตโนมัติ</p>
+      </section>
+
+      <section class="report-part">
+        <h3>2. คำนำ</h3>
+        <p class="report-help">คำนำมี 4 ช่วง: เกริ่นความสำคัญ • บอกเรื่องและขอบเขต • จุดประสงค์และประโยชน์ • ขอบคุณ/ข้อเสนอแนะ</p>
+        <label for="preface-background">เกริ่นนำและความสำคัญ</label><textarea id="preface-background" name="prefaceBackground" required maxlength="1000" placeholder="เรื่องนี้มีความสำคัญอย่างไร...">${value("prefaceBackground")}</textarea>
+        <label for="preface-scope">เรื่องที่ศึกษาและหัวข้อสำคัญ</label><textarea id="preface-scope" name="prefaceScope" required maxlength="1000" placeholder="รายงานฉบับนี้ศึกษาเรื่อง...">${value("prefaceScope")}</textarea>
+        <label for="preface-purpose">จุดประสงค์และประโยชน์ที่คาดว่าจะได้รับ</label><textarea id="preface-purpose" name="prefacePurpose" required maxlength="1000" placeholder="จัดทำขึ้นเพื่อ... ผู้อ่านจะได้รับประโยชน์...">${value("prefacePurpose")}</textarea>
+        <label for="preface-thanks">คำขอบคุณและข้อเสนอแนะ</label><textarea id="preface-thanks" name="prefaceThanks" required maxlength="1000" placeholder="ขอขอบคุณ... หากมีข้อผิดพลาดประการใด...">${value("prefaceThanks")}</textarea>
+      </section>
+
+      <section class="report-part">
+        <h3>3. สารบัญ</h3>
+        <label for="report-contents">หัวข้อและเลขหน้า</label>
+        <textarea id="report-contents" name="contents" required maxlength="1500">${contents}</textarea>
+        <p class="report-help">ตรวจเลขหน้าอีกครั้งหลังจัดหน้า/พิมพ์รายงาน เพราะความยาวของแต่ละส่วนอาจต่างกัน</p>
+      </section>
+
+      <section class="report-part">
+        <h3>4. บทนำและเนื้อเรื่อง</h3>
+        <label for="intro-background">ความเป็นมาและความสำคัญ</label><textarea id="intro-background" name="introBackground" required maxlength="1500" placeholder="ที่มาและความสำคัญของเรื่องที่เลือกศึกษา...">${value("introBackground")}</textarea>
+        <label for="topic-reason">เหตุผลที่เลือกศึกษา</label><textarea id="topic-reason" name="topicReason" required maxlength="1000">${value("topicReason")}</textarea>
+        <label for="report-objectives">จุดประสงค์ของรายงาน</label><textarea id="report-objectives" name="objectives" required maxlength="1000">${value("objectives")}</textarea>
+        <label for="report-outline">โครงเรื่อง / หัวข้อย่อย (อย่างน้อย 5 ข้อ แยกบรรทัด)</label><textarea id="report-outline" name="outline" required maxlength="2000" placeholder="1) ความหมาย...&#10;2) ประเภท...&#10;3) ประโยชน์...&#10;4) วิธีการ...&#10;5) สรุป...">${value("outline")}</textarea>
+        <label for="report-body">เนื้อหาตามหัวข้อที่วางไว้</label><textarea id="report-body" name="body" required maxlength="6000" placeholder="เรียบเรียงข้อมูลด้วยสำนวนของตนเอง ไม่คัดลอกและไม่บิดเบือนข้อเท็จจริง...">${value("body")}</textarea>
+        <label for="report-summary">สรุปสาระสำคัญ (ไม่เพิ่มประเด็นใหม่)</label><textarea id="report-summary" name="summary" required maxlength="2000">${value("summary")}</textarea>
+      </section>
+
+      <section class="report-part">
+        <h3>5. บรรณานุกรม / เอกสารอ้างอิง</h3>
+        <p class="report-help">เพิ่มแหล่งข้อมูลอย่างน้อย 2 แหล่ง เลือกชนิดที่ถูกต้อง แล้วกรอกรายละเอียดตามแหล่งจริง ระบบจะจัดรูปแบบและเรียงตามตัวอักษรให้</p>
+        <div id="report-sources"></div>
+        <button class="secondary-button" id="add-source" type="button">＋ เพิ่มแหล่งข้อมูล</button>
+        <p class="workshop-note">ใช้ ม.ป.ป. / ม.ป.ท. / ม.ป.พ. เฉพาะเมื่อค้นตรวจแล้วไม่ปรากฏข้อมูลนั้นจริง</p>
+      </section>
+
+      <section class="report-part">
+        <h3>6. ภาคผนวกและอภิธานศัพท์</h3>
+        <label for="report-appendix">ภาคผนวก เช่น ตาราง ภาพ แบบสอบถาม (ถ้าไม่มีให้เขียน “ไม่มี”)</label><textarea id="report-appendix" name="appendix" required maxlength="2000">${value("appendix")}</textarea>
+        <label for="report-glossary">อภิธานศัพท์ เขียนคำศัพท์: ความหมาย แยกบรรทัด (ถ้าไม่มีให้เขียน “ไม่มี”)</label><textarea id="report-glossary" name="glossary" required maxlength="2000" placeholder="บรรณานุกรม: รายการแหล่งข้อมูลที่ใช้ในรายงาน">${value("glossary")}</textarea>
+      </section>
+
+      <div class="report-actions">
+        <button class="primary-button" data-report-action="save" type="button">บันทึกรายงาน</button>
+        <button class="secondary-button" data-report-action="preview" type="button">ดูตัวอย่าง</button>
+        <button class="secondary-button" data-report-action="download" type="button">ดาวน์โหลด HTML</button>
+        <button class="secondary-button" data-report-action="print" type="button">พิมพ์ / บันทึก PDF</button>
+      </div>
+      <p id="workshop-result" class="report-feedback" aria-live="polite">${state.workshopDone ? "มีรายงานที่บันทึกไว้แล้ว สามารถแก้ไขและบันทึกซ้ำได้" : ""}</p>
+      <div id="report-preview" class="report-preview" hidden></div>
+    </form>`;
+  renderSourceEditors();
+  $("#workshop-dialog").showModal();
+
+  const form = $("#report-form");
+  form.addEventListener("input", event => captureSourceEditor(event.target.closest("[data-source-index]")));
+  form.addEventListener("change", event => {
+    const fieldset = event.target.closest("[data-source-index]");
+    if (!fieldset) return;
+    captureSourceEditor(fieldset);
+    if (event.target.matches("[data-source-type]")) renderSourceEditors();
+  });
+  form.addEventListener("click", event => {
+    const add = event.target.closest("#add-source");
+    const remove = event.target.closest("[data-remove-source]");
+    if (!add && !remove) return;
+    event.preventDefault();
+    form.querySelectorAll("[data-source-index]").forEach(captureSourceEditor);
+    if (add && reportSourceDrafts.length < 5) reportSourceDrafts.push({ type: "book" });
+    if (remove && reportSourceDrafts.length > 2) reportSourceDrafts.splice(Number(remove.dataset.removeSource), 1);
+    renderSourceEditors();
+  });
+}
+
+function collectReport() {
+  const form = $("#report-form");
+  if (!form.reportValidity()) return null;
+  const values = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, String(value).trim()]));
+  const outlineItems = values.outline.split("\n").map(line => line.trim()).filter(Boolean);
+  if (outlineItems.length < 5) {
+    $("#workshop-result").textContent = "เพิ่มหัวข้อย่อยให้ครบอย่างน้อย 5 ข้อก่อนบันทึกนะ";
+    $("#report-outline").focus();
+    return null;
+  }
+  form.querySelectorAll("[required]").forEach(input => input.setCustomValidity(""));
+  for (let index = 0; index < reportSourceDrafts.length; index += 1) {
+    const source = reportSourceDrafts[index];
+    for (const [field, label, required] of SOURCE_TYPES[source.type].fields) {
+      if (required && !String(source[field] || "").trim()) {
+        const input = form.querySelector(`[data-source-index="${index}"] [data-source-field="${field}"]`);
+        input.setCustomValidity(`กรอก${label} หรือเลือกคำย่อที่ตรงตามข้อมูลจริง`);
+        input.reportValidity();
+        input.setCustomValidity("");
+        return null;
+      }
+    }
+  }
+  if (reportSourceDrafts.length < 2) {
+    $("#workshop-result").textContent = "รายงานควรมีแหล่งข้อมูลอย่างน้อย 2 แหล่ง";
+    return null;
+  }
+  values.outlineItems = outlineItems;
+  values.sources = reportSourceDrafts.map(source => ({ ...source }));
+  return values;
+}
+
+function formatBibliography(source) {
+  const v = key => String(source[key] || "").trim();
+  const edition = v("edition") ? ` (${v("edition")})` : "";
+  if (source.type === "book") return `${v("author")}. (${v("year")}). ${v("title")}${edition}. ${v("place")}: ${v("publisher")}.`;
+  if (source.type === "noAuthor") return `${v("title")}.${edition} (${v("year")}). ${v("place")}: ${v("publisher")}.`;
+  if (source.type === "translation") return `${v("author")}. (${v("year")}). ${v("title")} [${v("originalTitle")}] (${v("translator")}, แปล). ${v("place")}: ${v("publisher")}. (ต้นฉบับพิมพ์ปี ${v("originalYear")}).`;
+  if (source.type === "onlineBook") return `${v("author")}. (${v("year")}). ${v("title")}${edition}. ${v("place")}: ${v("publisher")}. จาก ${v("url")}`;
+  if (source.type === "journal" || source.type === "doi") {
+    const doi = source.type === "doi" ? ` doi:${v("doi")}.` : "";
+    return `${v("author")}. (${v("year")}). ${v("article")}. ${v("journal")}, ${v("volume")}(${v("issue")}), ${v("pages")}.${doi}`;
+  }
+  return `${v("author")}. (${v("year")}). ${v("title")}. สืบค้น ${v("retrieved")}, จาก ${v("url")}`;
+}
+
+function reportText(value) {
+  return escapeHtml(value || "—").replace(/\n/g, "<br>");
+}
+
+function buildReportSections(report) {
+  const details = `<p>${reportText(report.author)}<br>${reportText(report.className)}<br>${reportText(report.school)}<br>ครูผู้สอน ${reportText(report.teacher)}</p>`;
+  const preface = ["prefaceBackground", "prefaceScope", "prefacePurpose", "prefaceThanks"].map(key => `<p>${reportText(report[key])}</p>`).join("");
+  const contents = report.contents.split("\n").map(line => `<li>${reportText(line)}</li>`).join("");
+  const outline = report.outlineItems.map(line => `<li>${reportText(line)}</li>`).join("");
+  const sources = [...report.sources].sort((a, b) => (a.author || a.title || "").localeCompare(b.author || b.title || "", "th"));
+  const bibliography = sources.map(source => `<li>${reportText(formatBibliography(source))}</li>`).join("");
+  const glossary = report.glossary.split("\n").map(line => {
+    const [term, ...meaning] = line.split(":");
+    return `<li><strong>${reportText(term.trim())}</strong>${meaning.length ? ` — ${reportText(meaning.join(":").trim())}` : ""}</li>`;
+  }).join("");
+  return `<section class="report-page report-cover"><p>รายงาน</p><h1>${reportText(report.reportTitle)}</h1>${details}</section>
+    <section class="report-page report-blank" aria-label="หน้ารองปก"></section>
+    <section class="report-page report-cover"><p>รายงาน</p><h1>${reportText(report.reportTitle)}</h1>${details}</section>
+    <section class="report-page"><h2>คำนำ</h2>${preface}<p class="report-signature">${reportText(report.author)}</p></section>
+    <section class="report-page"><h2>สารบัญ</h2><ol>${contents}</ol><p class="report-help">ตรวจเลขหน้าให้ตรงกับรายงานฉบับจัดหน้าจริง</p></section>
+    <section class="report-page"><h2>บทนำ</h2><h3>ความเป็นมาและความสำคัญ</h3><p>${reportText(report.introBackground)}</p><h3>เหตุผลที่เลือกศึกษา</h3><p>${reportText(report.topicReason)}</p><h3>จุดประสงค์</h3><p>${reportText(report.objectives)}</p></section>
+    <section class="report-page"><h2>เนื้อเรื่อง</h2><h3>โครงเรื่อง</h3><ol>${outline}</ol><h3>รายละเอียด</h3><p>${reportText(report.body)}</p></section>
+    <section class="report-page"><h2>สรุป</h2><p>${reportText(report.summary)}</p></section>
+    <section class="report-page"><h2>บรรณานุกรม</h2><ol>${bibliography}</ol></section>
+    <section class="report-page"><h2>ภาคผนวก</h2><p>${reportText(report.appendix)}</p></section>
+    <section class="report-page"><h2>อภิธานศัพท์</h2><ul>${glossary}</ul></section>
+    <section class="report-page report-blank" aria-label="รองปกหลัง"></section>
+    <section class="report-page report-blank" aria-label="หน้าปกหลัง"></section>`;
+}
+
+function buildReportHtml(report) {
+  return `<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(report.reportTitle)}</title><style>
+    @page{size:A4;margin:2.2cm}body{font-family:Tahoma,"Leelawadee UI",sans-serif;color:#222;line-height:1.75}.report-page{min-height:24cm;page-break-after:always;break-after:page;padding:1cm 0}.report-page h1,.report-page h2{text-align:center}.report-cover{display:flex;flex-direction:column;justify-content:center;text-align:center}.report-cover h1{margin:2cm 0 3cm}.report-cover p{margin:.25em}.report-blank{min-height:24cm}.report-signature{margin-top:3em;text-align:right}.report-help{color:#666;font-size:10pt}li{margin:.4em 0}
+    @media screen{body{max-width:800px;margin:30px auto;padding:24px}.report-page{padding:24px 0;border-bottom:1px dashed #bbb}.report-blank{min-height:300px}}
+  </style></head><body>${buildReportSections(report)}</body></html>`;
+}
+
+function handleReportAction(action) {
+  const report = collectReport();
+  if (!report) return;
+  state.report = report;
+  state.workshop = { title: report.reportTitle, purpose: report.objectives, outline: report.outline };
+  if (!state.workshopDone) {
+    state.workshopDone = true;
+    state.stars += 2;
+    changeCoins("income", 10, "รางวัลเขียนรายงานฉบับสมบูรณ์");
+    checkCollections();
+  }
+  saveState();
+  render();
+  $("#workshop-result").textContent = "บันทึกรายงานครบทุกส่วนแล้ว • รับ 2 ดาวความรู้และ 10 เหรียญ";
+  if (action === "preview") {
+    const preview = $("#report-preview");
+    preview.innerHTML = buildReportSections(report);
+    preview.hidden = false;
+    preview.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else if (action === "download") {
+    const blob = new Blob([buildReportHtml(report)], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${report.reportTitle.replace(/[\\/:*?"<>|]/g, "-") || "รายงาน"}.html`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("ดาวน์โหลดรายงาน HTML แล้ว เปิดไฟล์แล้วเลือกพิมพ์เป็น PDF ได้");
+  } else if (action === "print") {
+    const printWindow = window.open("", "_blank");
+    if (!printWindow) {
+      showToast("เบราว์เซอร์บล็อกหน้าพิมพ์ ดาวน์โหลด HTML แล้วเปิดพิมพ์เป็น PDF แทนได้");
+      return;
+    }
+    printWindow.document.write(buildReportHtml(report));
+    printWindow.document.close();
+    printWindow.focus();
+    window.setTimeout(() => printWindow.print(), 400);
+  } else {
+    showToast("บันทึกรายงานแล้ว รับ 2 ดาวความรู้และ 10 เหรียญ ⭐");
+  }
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+}
+
+document.addEventListener("click", event => {
+  const tool = event.target.closest("[data-tool]");
+  if (tool) {
+    state.tool = tool.dataset.tool;
+    render();
+    return;
+  }
+  const plot = event.target.closest("[data-plot]");
+  if (plot) return plotAction(Number(plot.dataset.plot));
+  const sell = event.target.closest("[data-sell]");
+  if (sell) return sellProduct(sell.dataset.sell);
+  const buy = event.target.closest("[data-buy]");
+  if (buy) return buyItem(buy.dataset.buy);
+  const buyAnimalButton = event.target.closest("[data-buy-animal]");
+  if (buyAnimalButton) return buyAnimal(buyAnimalButton.dataset.buyAnimal);
+  const careAnimal = event.target.closest("[data-care-animal]");
+  if (careAnimal) return careForAnimal(careAnimal.dataset.careAnimal);
+  const raiseAnimal = event.target.closest("[data-raise-animal]");
+  if (raiseAnimal) return raiseYoung(raiseAnimal.dataset.raiseAnimal);
+  const breedAnimalButton = event.target.closest("[data-breed-animal]");
+  if (breedAnimalButton) return breedAnimal(breedAnimalButton.dataset.breedAnimal);
+  const stallProduct = event.target.closest("[data-stall-product]");
+  if (stallProduct) return sellFromStall(stallProduct.dataset.stallProduct);
+  const buildStall = event.target.closest("[data-stall-build]");
+  if (buildStall) return buyStall();
+  const upgrade = event.target.closest("[data-upgrade]");
+  if (upgrade) return buyUpgrade(upgrade.dataset.upgrade);
+  const lesson = event.target.closest("[data-lesson]");
+  if (lesson) return openLesson(Number(lesson.dataset.lesson));
+  const answer = event.target.closest("[data-answer]");
+  if (answer && activeLesson !== null) return answerLesson(Number(answer.dataset.answer));
+  const reportAction = event.target.closest("[data-report-action]");
+  if (reportAction) return handleReportAction(reportAction.dataset.reportAction);
+});
+
+$("#deliver-order").addEventListener("click", deliverOrder);
+$("#open-workshop").addEventListener("click", openWorkshop);
+$("#reset-game").addEventListener("click", () => {
+  if (!window.confirm("เริ่มฟาร์มใหม่ใช่ไหม? ความคืบหน้าที่บันทึกไว้จะถูกลบ")) return;
+  state = freshState();
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (error) {
+    console.error("Could not reset farm save:", error);
+    showToast("ลบข้อมูลเดิมไม่สำเร็จ");
+  }
+  render();
+  showMessage("ยินดีต้อนรับสู่บ้านสวนพอเพียง เริ่มปลูกผักและเรียนรู้กันเลย!");
+});
+$("#lesson-dialog").addEventListener("click", event => {
+  if (event.target === $("#lesson-dialog")) $("#lesson-dialog").close();
+});
+$("#workshop-dialog").addEventListener("click", event => {
+  if (event.target === $("#workshop-dialog")) $("#workshop-dialog").close();
+});
+
+render();
+window.setInterval(() => {
+  updateFarmClock();
+  processAnimalTimers();
+  processStallSales();
+  updatePlotTimers();
+  updateAnimals();
+  updateStallTimers();
+}, 1000);
+
+</script>
+</body>
+</html>
